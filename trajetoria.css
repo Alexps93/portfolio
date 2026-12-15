@@ -34,20 +34,6 @@ header nav{margin:0;gap:clamp(16px,2vw,36px)}
 #habilidades{display:grid;grid-template-columns:40% 1fr;gap:7%;align-items:start}
 #habilidades h2,#experiencias h2{margin:16px 0 22px}
 .mission p,#experiencias p,.contactBox p{font-size:clamp(16px,1.36vw,22px);line-height:1.6;letter-spacing:-.02em;max-width:40ch;color:#d1d1d6}
-#skills-list{display:grid;gap:12px}
-#skills-list details{width:var(--len);max-width:100%;transition:width .3s}
-#skills-list details[open],#skills-list details:hover{width:100%}
-#skills-list summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:17px 22px;gap:12px;background:var(--paper);color:var(--dark);font:700 clamp(14px,1.21vw,21px)/1.3 Space;letter-spacing:.06em;text-transform:uppercase;list-style:none;border-radius:6px}
-#skills-list summary::-webkit-details-marker{display:none}
-#skills-list summary i{font:400 23px/1 Manrope}
-#skills-list summary i:after{content:'+'}
-#skills-list details[open] i:after{content:'−'}
-#skills-list details[open] summary{background:var(--acid);border-radius:6px 6px 0 0}
-#skills-list details>div{background:#242427;border-radius:0 0 6px 6px;padding:20px 23px;font-size:15px}
-#skills-list details b{font-weight:800}
-#skills-list details p{margin:8px 0 15px;color:#d1d1d3;line-height:1.55}
-#skills-list button{color:var(--acid);text-align:left;font-weight:700}
-#skills-list button:hover{text-decoration:underline}
 #experiencias{background:var(--paper);color:var(--dark);color-scheme:light}
 #experiencias h2{margin-top:0}
 #experiencias h2 span{color:#7b982a}
@@ -81,10 +67,6 @@ header nav{margin:0;gap:clamp(16px,2vw,36px)}
 #contactForm input:focus,#contactForm textarea:focus,#contactForm select:focus{outline:2px solid #141416}
 #contactForm button{margin-top:3px}
 #contactForm small{font-size:13px}
-@media(prefers-reduced-motion:no-preference){
-#habilidades.entered details{animation:none}
-@keyframes slide-bar{from{opacity:0;transform:translateX(24px)}}
-}
 @media(max-width:1100px){
 header .linkedin{display:none}
 header{justify-content:space-between;gap:16px}
@@ -97,13 +79,10 @@ header nav.shown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:
 header nav.shown a{display:block;padding:12px;font-size:14px}
 .contactBox{gap:36px}
 #habilidades h2{font-size:5.65vw}
-#skills-list summary{padding:15px 17px}
 }
 @media(max-width:760px){
 #habilidades,.contactBox{grid-template-columns:1fr;gap:26px}
 #habilidades h2{font-size:clamp(40px,10vw,64px)}
-#skills-list summary{letter-spacing:.02em;gap:8px;padding:14px}
-#skills-list details>div{padding:16px;font-size:14px}
 .career{--circle:48px;margin-top:24px}
 .career>div{column-gap:16px}
 .career dd{grid-template-columns:1fr;align-content:center;gap:3px;font-size:14px}
@@ -133,29 +112,27 @@ header nav.shown a{display:block;padding:12px;font-size:14px}
 #habilidades{grid-template-columns:36% minmax(0,1fr);gap:7%}
 #habilidades h2{font-size:clamp(44px,5.35vw,90px)}
 #habilidades .mission p{max-width:34ch}
-#skills-list{gap:13px}
-#skills-list details,#skills-list details[open],#skills-list details:hover{width:100%}
-#skills-list summary,#skills-list details[open] summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px;cursor:pointer;padding:0;background:none;border:0;list-style:none;color:var(--paper);font:600 clamp(15px,1.2vw,21px)/1.3 Space;text-transform:uppercase;letter-spacing:.05em;border-radius:0}
+#skills-list{min-width:0}
+#skills-list summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(15px,1.6vw,28px);align-items:center;min-height:clamp(72px,5.8vw,94px);padding:12px 2px;cursor:pointer;list-style:none;color:var(--paper);font:600 clamp(15px,1.2vw,21px)/1.35 Space,Manrope,sans-serif;text-transform:uppercase;letter-spacing:.045em}
+#skills-list summary::-webkit-details-marker{display:none}
+#skills-list summary:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
 #skills-list summary i{font:400 25px/1 Space;color:#bbb}
-#skills-list summary:focus-visible{outline:2px solid var(--acid);outline-offset:4px}
-#skills-list details[open] summary,#skills-list summary:hover,#skills-list summary:hover i{color:var(--acid)}
-
-#skills-list .track{grid-column:1/-1;display:block;height:51px;min-width:0}
-#skills-list .route{display:block;width:100%;height:100%;overflow:visible}
-.route .tail{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.7px}
-.route .aura{stroke:var(--acid);opacity:.37;filter:blur(4px);stroke-width:5px}
-.route .dust{fill:#eeffb3}
-.route .capsule{filter:drop-shadow(0 2px 3px #0006)}
-#skills-list details>div{margin-bottom:16px;border-radius:8px}
-#habilidades.entered details{animation:none}
-#skills-list details{transition:none}
+#skills-list summary i::after{content:'+'}
+#skills-list details[open] i::after{content:'−'}
+#skills-list details[open] summary,#skills-list summary:is(:focus-visible,:hover),#skills-list details[open] i{color:var(--acid)}
+#skills-list details>div{background:#242427;border-radius:8px;padding:20px 23px;margin:0 0 14px;font-size:15px}
+#skills-list details p{color:#d1d1d3;line-height:1.55}
+.skill-icon{width:clamp(37px,3.05vw,52px);height:auto;aspect-ratio:1;overflow:visible;fill:none;stroke:var(--acid);stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round}
+.skill-icon .light{stroke:var(--paper)}
+.skill-icon .solid{fill:var(--paper);stroke:var(--paper);stroke-width:1.5}
+.skill-icon *{transform-box:fill-box;transform-origin:center}
+.skill-icon .clapper{transform-box:view-box;transform-origin:6px 18px}
+.skill-icon .check,.skill-icon .curve{stroke-dasharray:1 1}
 @media(max-width:900px){#habilidades{grid-template-columns:1fr;gap:36px}#habilidades h2{font-size:clamp(44px,9vw,70px)}#habilidades .mission p{max-width:50ch}}
 @media(max-width:620px){
- #skills-list{gap:11px}
- #skills-list summary,#skills-list details[open] summary{font-size:14px;letter-spacing:.02em;gap:2px}
- 
- #skills-list .track{height:43px}
- 
+ #skills-list summary{font-size:14px;gap:12px;letter-spacing:.02em;min-height:69px}
+ #skills-list .skill-icon{width:34px}
+ #skills-list details>div{padding:16px;font-size:14px}
 }
 #caseMedia>div:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
 #caseMedia>div:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -170,7 +147,6 @@ header nav.shown a{display:block;padding:12px;font-size:14px}
 #viaSummary{max-width:72ch;line-height:1.6;color:#cfcfd4;margin:-6px 0 25px}
 #skills-list details p{margin-bottom:0}
 
-.route .travel-light{fill:none;stroke:#f6ffd5;stroke-width:2.2px;stroke-linecap:round;stroke-dasharray:12 42 3 143;opacity:.86}
 #skills-list .tools{margin:14px 0 0;display:grid}
 #skills-list .tools div{display:grid;grid-template-columns:minmax(110px,35%) 1fr;gap:12px;border-top:1px solid #ffffff23;padding:10px 0}
 #skills-list .tools div:last-child{padding-bottom:0}
@@ -178,7 +154,6 @@ header nav.shown a{display:block;padding:12px;font-size:14px}
 #skills-list .tools dd{margin:0}
 #skills-list details>div p{margin:0}
 @media(max-width:580px){#skills-list .tools div{grid-template-columns:1fr;gap:3px}}
-@media(prefers-reduced-motion:reduce){.travel-light{display:none}}
 .maintext p{text-wrap:balance}
 .maintext p strong{display:block;font-weight:750;color:var(--paper);margin-bottom:.18em}
 .bio p,.mission p,#experiencias p,.contactBox p,.story p{text-wrap:pretty}
