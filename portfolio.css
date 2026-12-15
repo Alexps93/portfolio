@@ -53,6 +53,8 @@ h2{font-size:clamp(54px,7vw,124px);font-weight:800;letter-spacing:-.06em;line-he
 .bio{display:grid;grid-template-columns: .85fr 1.15fr;align-items:start;gap:6vw;padding-block:8vw}#sobre{background:#222225}
 .bio .label{color:var(--acid)}.bio>div:first-child p{max-width:32ch}.bio>div+div p{max-width:58ch}.bio>div+div p+p{margin-top:1.05em}
 .bio h2{margin:clamp(21px,2vw,34px) 0 clamp(26px,2.5vw,42px);font-size:min(3.4vw,57px);line-height:1.15;font-weight:500;letter-spacing:-.04em}
+#bio-title{position:relative}
+.bio-sketch{position:absolute;left:6.12em;top:-.29em;width:4.05em;height:auto;color:var(--acid);pointer-events:none}
 .bio .thought{display:block;color:#e2e2e4}
 .bio .thought strong{display:block;font-size:1.4em;font-weight:800;letter-spacing:-.055em;color:var(--paper);line-height:1.02;margin-bottom:.05em}
 .bio .thought span{font-weight:800}
