@@ -16,14 +16,20 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Portfólio de Alex Souza. Retrato de Alex ao lado do nome e das áreas de atuação em vídeo, animação e marketing.">
 <link rel="icon" href="icone.svg">
-<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=1512mov1">
+<script>
+if(location.protocol!=='file:'){
+ const font=document.createElement('link');
+ Object.assign(font,{rel:'preload',href:'assets/manrope.woff2',as:'font',type:'font/woff2',crossOrigin:'anonymous'});
+ document.head.append(font);
+}
+</script>
+<link rel="stylesheet" href="portfolio.css?v=1512fluxo">
 <link rel="stylesheet" href="galeria.css?v=1512mov1">
 <link rel="stylesheet" href="trajetoria.css?v=1512mov1">
 <script src="projetos.js?v=1512mov1" defer></script>
 <script src="filmes.js?v=072bb6b8cb" defer></script>
-<script src="portfolio.js?v=1512mov1" defer></script>
-<script src="trajetoria.js?v=1512mov1" defer></script>
+<script src="portfolio.js?v=1512fluxo" defer></script>
+<script src="trajetoria.js?v=1512fluxo" defer></script>
 </head><body>
 <a class="skip" href="#projetos">Pular para os trabalhos</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>

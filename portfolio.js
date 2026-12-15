@@ -16,48 +16,7 @@ const coverLoader='IntersectionObserver' in window?new IntersectionObserver(entr
  }
 },{rootMargin:'320px 0px'}):null;
 const coverSrc=coverLoader?'data-src':'src';
-// Cada item entra uma vez, com um intervalo curto entre os vizinhos visíveis.
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
-const reveals='IntersectionObserver' in window?new IntersectionObserver(entries=>{
- const groups=new Map();
- for(const {target,isIntersecting} of entries){
-  if(!isIntersecting)continue;
-  reveals.unobserve(target);
-  if(reduceMotion.matches||target.matches(':focus-within')){
-   target.classList.remove('waiting');
-   continue;
-  }
-  const parent=target.parentElement;
-  const step=groups.get(parent)||0;
-  groups.set(parent,step+1);
-  target.style.setProperty('--delay',Math.min(step,4)*45+'ms');
-  target.classList.replace('waiting','arrive');
- }
-}):null;
-function prepareEntry(nodes){
- if(!reveals||reduceMotion.matches)return;
- for(const item of nodes){
-  item.classList.add('waiting');
-  reveals.observe(item);
- }
-}
-// Focar um link durante a entrada mostra o conteúdo imediatamente.
-function finishEntry(item){
- reveals?.unobserve(item);
- item.classList.remove('waiting','arrive');
- item.style.removeProperty('--delay');
-}
-document.addEventListener('focusin',e=>{
- const item=e.target.closest('.waiting,.arrive');
- if(item)finishEntry(item);
-});
-document.addEventListener('animationend',e=>{
- if(!e.pseudoElement&&e.target.classList.contains('arrive'))finishEntry(e.target);
-});
-reduceMotion.addEventListener('change',()=>{
- reveals?.disconnect();
- all('.waiting,.arrive').forEach(finishEntry);
-});
 let index=0,frame=0,startX,startY;
 function button(label,html,fn){
  const b=document.createElement('button');if(label)b.setAttribute('aria-label',label);b.innerHTML=html;b.onclick=fn;return b;
@@ -164,9 +123,12 @@ function caseGrid(type){
  all('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===type));
  const cards=type==='Sites'?[1,2,3].map(i=>card(i)):
   cases.filter(c=>type==='Todos'||projects[c.id][2]===type).map(c=>card(c.id,c));
- for(const old of grid.children)reveals?.unobserve(old);
+ const filtering=grid.childElementCount>0;
  grid.replaceChildren(...cards);
- prepareEntry(cards);
+ if(filtering&&!reduceMotion.matches){
+  cards.forEach((item,i)=>item.animate?.([{opacity:0,scale:'.97'},{opacity:1,scale:'1'}],
+   {duration:270,delay:i*35,fill:'backwards',easing:'ease-out'}));
+ }
  coverLoader?.observe(grid);
  grid.scrollTo({left:0,behavior:'instant'});
  projectControls();

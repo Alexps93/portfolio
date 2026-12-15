@@ -199,15 +199,29 @@
   if(reduce.matches)list.getAnimations({subtree:true}).forEach(animation=>animation.cancel());
  });
 
- prepareEntry(document.querySelectorAll([
-  '.metrics-heading','#projetos>.label','#videos .wrap>.label','.title h2','.selection-intro',
-  '#filters','.filmNav','#moreProjects','.archiveHead','.archive .card','#reels .reel',
-  '.bio .label','.thought','.bio p','.mission .label','#skills-title','#skills-list details',
-  '#exp-title','#experiencias .block>p','.career>div','#formacao h3','#formacao dl>div',
-  '.contactBox .label','.contactBox h2','.contactBox p','.direct','#contactForm','.base'
- ].join(',')));
+ // As fileiras acompanham a página no eixo vertical e os cartões no horizontal.
+ const sections=document.querySelectorAll([
+  '.metrics-heading','#trajetoria dl','#projetos>.label','#videos .wrap>.label',
+  '.title h2','.selection-intro','#filters','#projectNav','.filmNav','#moreProjects',
+  '#grid','#reels','.archiveHead','.archive .card','.bio .label','#bio-title','.bio p',
+  '.mission .label','#skills-title','#skills-list details','#exp-title','#experiencias .block>p',
+  '.career>div','#formacao h3','#formacao dl>div','.contactBox .label','.contactBox h2',
+  '.contactBox p','.direct','#contactForm','.base'
+ ].join(','));
+ sections.forEach(el=>el.classList.add('flow'));
+ // Alternativa para navegadores sem animação vinculada à rolagem.
+ if(!CSS.supports('animation-timeline: view(block)')&&'IntersectionObserver' in window){
+  const edges=new IntersectionObserver(entries=>{
+   for(const e of entries){
+    const above=e.boundingClientRect.bottom<=e.rootBounds?.top;
+    e.target.classList.toggle('before-view',!e.isIntersecting&&above);
+    e.target.classList.toggle('after-view',!e.isIntersecting&&!above);
+   }
+  },{rootMargin:'-16px 0px'});
+  sections.forEach(el=>edges.observe(el));
+ }
 
- // Somente o selo e o olhar voltam a se mover ao retornar à seção.
+ // O selo e o olhar ficam ativos apenas enquanto estão na tela.
  const sketch=q('.bio-sketch'),about=q('#sobre'),gaze=q('.gaze');
  if('IntersectionObserver' in window){
   const visible=new IntersectionObserver(entries=>{

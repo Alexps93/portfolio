@@ -112,7 +112,7 @@ h1{font-size:clamp(66px,20.5vw,132px);margin-top:.19em;line-height:.88}
 
 #agency-title{line-height:1.2;text-wrap:balance}
 
-/* O conteúdo fica visível sem JS. Só os elementos observados aguardam a entrada. */
+/* A abertura tem ritmo próprio. O restante acompanha o sentido da rolagem. */
 @media (prefers-reduced-motion:no-preference){
  :root{--ease-out:cubic-bezier(.19,.84,.27,1)}
  @keyframes rise{from{opacity:0;translate:0 18px}}
@@ -120,7 +120,6 @@ h1{font-size:clamp(66px,20.5vw,132px);margin-top:.19em;line-height:.88}
  @keyframes land{from{opacity:0;scale:.95}}
  @keyframes spin{to{transform:rotate(360deg)}}
  @keyframes unfold{from{opacity:0;translate:0 -8px;scale:1 .98}}
- @keyframes line-in{from{scale:1 0}}
  @keyframes name-in{from{translate:0 .12em;opacity:.6}}
  .maintext h1{animation:name-in .7s var(--ease-out)}
  .maintext .label,.maintext p,.maintext .cta,.maintext .jump{animation:rise .64s var(--ease-out) backwards}
@@ -135,6 +134,12 @@ h1{font-size:clamp(66px,20.5vw,132px);margin-top:.19em;line-height:.88}
    animation-range:exit 0% exit 100%;
   }
   @keyframes portrait{from{transform:none}to{transform:translateY(5%) scale(1.055)}}
+  .maintext:not(:focus-within){
+   animation:leave-intro auto ease-in both;
+   animation-timeline:--intro;
+   animation-range:exit 60% exit 96%;
+  }
+  @keyframes leave-intro{to{opacity:0;translate:0 -24px}}
  }
  .seal svg:first-child{animation:spin 25s linear infinite paused}
  .seal.in-view svg:first-child{animation-play-state:running}
@@ -142,13 +147,40 @@ h1{font-size:clamp(66px,20.5vw,132px);margin-top:.19em;line-height:.88}
  .jump span,.linkedin svg{transition:transform .26s var(--ease-out)}
  .jump:is(:focus-visible,:hover) span{transform:translateY(4px)}
  .linkedin:is(:focus-visible,:hover) svg{transform:translate(2px,-2px)}
- .waiting:not(:focus-within){opacity:0}
- .arrive{animation:var(--entry,rise) .6s var(--ease-out) var(--delay,0ms) backwards}
- .card,.reel,#moreProjects{--entry:land}
- .career>div{--entry:appear}
- .career .arrive:before{transform-origin:top;animation:line-in .4s var(--ease-out) var(--delay) backwards}
- .career .arrive dt,#formacao .arrive svg{animation:land .5s var(--ease-out) var(--delay) backwards}
- .career .arrive dd{animation:rise .5s var(--ease-out) var(--delay) backwards}
+ .flow{--lift:clamp(14px,2.4vh,26px)}
+ .flow:is(.label,.metrics-heading,details){--lift:12px}
+ .career>.flow{--lift:0px}
+ @supports (animation-timeline:view(block)){
+  /* A área de leitura central fica estável, mesmo ao inverter o gesto. */
+  .flow:not(:focus-within){
+   animation:passage auto linear both;
+   animation-timeline:view(block -12px);
+  }
+  @keyframes passage{
+   0%{opacity:0;translate:0 var(--lift);animation-timing-function:ease-out}
+   13%,87%{opacity:1;translate:none;animation-timing-function:ease-in}
+   100%{opacity:0;translate:0 calc(-1 * var(--lift))}
+  }
+  /* A página acaba antes de o rodapé cruzar o centro da tela. */
+  .base.flow:not(:focus-within){
+   animation-name:rise;
+   animation-range:entry 0% entry 100%;
+  }
+  #grid .card,#reels .reel{view-timeline:--slide inline}
+  #grid .card:not(:focus-within) .art,#reels .reel:not(:focus-within) .still{
+   animation:pass-slide auto linear both;
+   animation-timeline:--slide;
+  }
+  @keyframes pass-slide{
+   entry 0%,exit 100%{opacity:.48;scale:.955}
+   entry 74%,exit 26%{opacity:1;scale:1}
+  }
+ }
+ @supports not (animation-timeline:view(block)){
+  .flow{transition:opacity .32s ease,translate .4s var(--ease-out)}
+  .flow.before-view:not(:focus-within){opacity:0;translate:0 calc(-1 * var(--lift))}
+  .flow.after-view:not(:focus-within){opacity:0;translate:0 var(--lift)}
+ }
  #skills-list summary i{transition:transform .3s var(--ease-out)}
  #skills-list details[open] summary i{transform:rotate(180deg)}
  #skills-list details[open]>div,header nav.shown{animation:unfold .3s var(--ease-out);transform-origin:top}
@@ -184,4 +216,4 @@ h1{font-size:clamp(66px,20.5vw,132px);margin-top:.19em;line-height:.88}
  }
  @keyframes click{0%{opacity:0;transform:scale(.25)}56%{opacity:1;transform:scale(1.14)}}
 }
-@media print{.waiting{opacity:1!important}*{animation:none!important}}
+@media print{.flow,.bio-sketch.tracked{opacity:1!important;translate:none!important}*{animation:none!important}}
