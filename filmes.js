@@ -114,11 +114,11 @@ const films = [
   "seg": "Agronegócio",
   "brand": "Tellure Agro",
   "title": "A lavoura na palma da mão",
-  "story": "Na edição, passei de uma amostra de solo na mão para a lavoura vista do alto. Entre essas duas escalas, a equipe da Tellure explica como acompanha a escolha das sementes, o manejo e a colheita a cada safra.",
+  "story": "Da amostra de solo na mão à lavoura vista do alto, montei o vídeo para mostrar como a Tellure Agro acompanha cada safra. Na Via Multimídia, cuidei da edição e da locução e criei as vinhetas e animações no After Effects.",
   "seconds": 55,
   "vertical": false,
   "at": 39.181,
-  "credit": "Edição por Alex Souza"
+  "credit": "Edição, animação e locução por Alex Souza · Via Multimídia"
  },
  {
   "id": 11,
@@ -127,11 +127,11 @@ const films = [
   "seg": "Política",
   "brand": "Béia e Braz Paulo",
   "title": "Braz Paulo, professor de História",
-  "story": "Béia apresenta o candidato a vice em Patos de Minas. Quando Braz Paulo toma a palavra, voltamos à infância na zona rural. Na montagem, acompanhei as lembranças do primeiro trabalho até a decisão de continuar dando aulas de História.",
+  "story": "Neste programa da campanha de Béia e Braz Paulo, o candidato a vice conta como se tornou professor de História. Editei a conversa em torno das lembranças da infância na zona rural, do primeiro emprego e da experiência em sala de aula.",
   "seconds": 118,
   "vertical": false,
   "at": 25.016,
-  "credit": "Edição por Alex Souza"
+  "credit": "Edição por Alex Souza · Stúdio Z"
  },
  {
   "id": 12,
@@ -140,11 +140,11 @@ const films = [
   "seg": "Política",
   "brand": "Béia e Braz Paulo",
   "title": "Olho Vivo no comércio de Patos",
-  "story": "A história começa no lugar de trabalho dos comerciantes. Na edição do programa eleitoral, intercalei as falas de quem atende nas lojas com imagens das ruas de Patos de Minas e a proposta de ampliação do Olho Vivo.",
+  "story": "Para este programa eleitoral, organizei os depoimentos dos comerciantes de Patos de Minas e as imagens das ruas da cidade. Na montagem, passei dos relatos de quem trabalha nas lojas à apresentação da proposta para o projeto Olho Vivo.",
   "seconds": 118,
   "vertical": false,
   "at": 54.521,
-  "credit": "Edição por Alex Souza"
+  "credit": "Edição por Alex Souza · Stúdio Z"
  },
  {
   "id": 13,
@@ -153,11 +153,11 @@ const films = [
   "seg": "Música e cultura",
   "brand": "Patos Music Fest",
   "title": "Matheus & Kauan e Alok em 15 segundos",
-  "story": "Quinze segundos para trocar de palco, mostrar a plateia e ainda dar tempo de anotar a data. Mantive na tela as informações do Parque de Exposições de Patos de Minas enquanto os cortes iam da dupla para o DJ.",
+  "story": "Da dupla Matheus & Kauan ao DJ Alok, o comercial do Patos Music Fest tinha apenas 15 segundos. Alternei imagens dos artistas e da plateia, mantendo a data e o local do evento em tela durante os cortes.",
   "seconds": 15,
   "vertical": false,
   "at": 6.957,
-  "credit": "Edição por Alex Souza"
+  "credit": "Edição por Alex Souza · Stúdio Z"
  },
  {
   "id": 14,
@@ -166,11 +166,11 @@ const films = [
   "seg": "Saúde",
   "brand": "Unimed Patos de Minas",
   "title": "Quais são seus planos para 2018?",
-  "story": "A brincadeira está na palavra “planos”. A cada desejo de Ano Novo que a locução anuncia, mais um pedaço da marca da Unimed aparece na tela. No fim, a cooperativa comemora 28 anos em Patos de Minas.",
+  "story": "A pergunta “Quais são seus planos para 2018?” tinha dois sentidos no comercial de Ano Novo da Unimed Patos de Minas. Na edição, fiz a marca aparecer aos poucos, acompanhando cada desejo anunciado na locução até a comemoração dos 28 anos da cooperativa.",
   "seconds": 30,
   "vertical": false,
   "at": 1.358,
-  "credit": "Edição por Alex Souza"
+  "credit": "Edição por Alex Souza · Stúdio Z"
  },
  {
   "id": 15,
@@ -179,11 +179,11 @@ const films = [
   "seg": "Saúde",
   "brand": "Unimed Patos de Minas",
   "title": "Mês da Mulher em família",
-  "story": "Três gerações dividem o comercial da Unimed. Na edição, aproximei as cenas de mães, filhas e netas no trecho em que a locução apresenta a possibilidade de incluir familiares no plano durante a campanha.",
+  "story": "Mães, filhas e netas dividem a cena neste comercial da Unimed Patos de Minas para o Mês da Mulher. Na edição, reuni os encontros das três gerações no trecho em que a locução apresenta a campanha de inclusão de familiares no plano.",
   "seconds": 31,
   "vertical": false,
   "at": 19.215,
-  "credit": "Edição por Alex Souza"
+  "credit": "Edição por Alex Souza · Stúdio Z"
  },
  {
   "id": 16,
@@ -192,11 +192,11 @@ const films = [
   "seg": "Agronegócio",
   "brand": "Fenacampo · São Gotardo",
   "title": "Fenacampo 2022 vista de perto",
-  "story": "Do alto, dá para ver quanto espaço a feira ocupa em São Gotardo. Desci com a montagem até os corredores, onde o visitante pode comparar máquinas e sementes. O convite para a Fenacampo tinha trinta segundos de TV.",
+  "story": "Como apresentar a Fenacampo de São Gotardo em 30 segundos de TV? Escrevi o roteiro e selecionei as cenas a partir do material que recebi. Abri com uma vista aérea da feira e, na edição, levei o público pelos corredores, entre máquinas, sementes e expositores.",
   "seconds": 30,
   "vertical": false,
   "at": 6.353,
-  "credit": "Edição por Alex Souza"
+  "credit": "Roteiro, seleção de cenas e edição por Alex Souza"
  },
  {
   "id": 17,
@@ -205,11 +205,11 @@ const films = [
   "seg": "Música e cultura",
   "brand": "51ª Expo Barbacena",
   "title": "Uma semana de shows em Barbacena",
-  "story": "Quem queria ver Marília Mendonça precisava saber em qual noite ir. Organizei a chamada por data, com trechos dos shows de artistas como Anitta e Jorge & Mateus. Em trinta segundos, a programação e os pontos de venda dos ingressos estavam no ar.",
+  "story": "Em 30 segundos, a chamada da 51ª Expo Barbacena precisava apresentar uma semana de shows. Organizei os trechos das apresentações por noite, sincronizei os nomes dos artistas com as datas e reservei o fim para os pontos de venda de ingressos.",
   "seconds": 30,
   "vertical": false,
   "at": 18.923,
-  "credit": "Edição por Alex Souza"
+  "credit": "Edição por Alex Souza · Stúdio Z"
  },
  {
   "id": 18,
@@ -218,11 +218,11 @@ const films = [
   "seg": "Festas e celebrações",
   "brand": "Izadora · 15 anos",
   "title": "Uma carta da família para Izadora",
-  "story": "Enquanto Izadora dança, a família ainda consegue ver o bebê que chegou quinze anos antes. Guardei a voz de quem a viu crescer no meio da música. Por alguns instantes, a festa inteira parece caber nessa lembrança.",
+  "story": "Filmei a festa de 15 anos da Izadora do início ao fim. Para o curta, escolhi a carta da família como fio condutor. Na montagem e na sonorização, combinei as vozes de quem a viu crescer com a música da dança e os sons da festa.",
   "seconds": 223,
   "vertical": false,
   "at": 84.221,
-  "credit": "Captação e edição por Alex Souza"
+  "credit": "Captação, edição e sonorização por Alex Souza"
  },
  {
   "id": 19,
@@ -244,7 +244,7 @@ const films = [
   "seg": "Festas e celebrações",
   "brand": "Izadora · Ensaio",
   "title": "Izadora entre uma pose e outra",
-  "story": "O vento pega o chapéu e Izadora leva a mão até a aba. Em outro instante, ajeita os óculos. Na montagem do ensaio de quinze anos, guardei esses gestos pequenos entre as vitrines, o parque de diversões e a paisagem aberta.",
+  "story": "O vento levanta a aba do chapéu, Izadora ajeita os óculos e, por um instante, esquece a pose. Acompanhei em vídeo o ensaio fotográfico de 15 anos dela e montei um clipe com esses pequenos gestos entre uma foto e outra.",
   "seconds": 134,
   "vertical": false,
   "at": 117.862,
@@ -257,11 +257,11 @@ const films = [
   "seg": "Agronegócio",
   "brand": "CARPEC",
   "title": "5º Dia de Campo da CARPEC",
-  "story": "Diante de duas espigas, fica mais fácil acompanhar uma comparação entre cultivos. Em março de 2022, acompanhei cooperados, técnicos e estudantes nas áreas de demonstração e filmei de perto os testes com silagem e cereais.",
+  "story": "No 5º Dia de Campo da CARPEC, participei da filmagem das demonstrações com cooperados, técnicos e estudantes. No roteiro e na edição, aproximei o público dos testes de campo, como na cena em que duas espigas ajudam a comparar os resultados dos cultivos.",
   "seconds": 315,
   "vertical": false,
   "at": 145.276,
-  "credit": "Captação e edição por Alex Souza"
+  "credit": "Roteiro, parte da captação e edição por Alex Souza · Via Multimídia"
  },
  {
   "id": 22,
@@ -270,11 +270,11 @@ const films = [
   "seg": "Educação",
   "brand": "CNSG",
   "title": "Um passeio pelo colégio",
-  "story": "Para uma família que está escolhendo a escola dos filhos, vale a pena entrar numa aula. Acompanhei a rotina do Colégio Nossa Senhora das Graças até a quadra e o laboratório. Pelo caminho, a equipe fala da formação acadêmica, socioemocional e cristã.",
+  "story": "Para que as famílias pudessem conhecer o Colégio Nossa Senhora das Graças antes da visita, produzi um tour virtual pela escola. Filmei as aulas, o laboratório e a quadra e intercalei essas cenas com as falas da equipe sobre a formação dos alunos.",
   "seconds": 304,
   "vertical": false,
   "at": 140.364,
-  "credit": "Captação e edição por Alex Souza"
+  "credit": "Produção, captação e edição por Alex Souza · Via Multimídia"
  },
  {
   "id": 23,
@@ -283,7 +283,7 @@ const films = [
   "seg": "Festas e celebrações",
   "brand": "NT Eventos · Recanto",
   "title": "Do churrasco ao palco no Recanto",
-  "story": "Quando começa a cobertura, ainda é dia. Passei com a câmera pela churrasqueira, pelo balcão e pelas rodas de amigos. Mais tarde, a luz já vinha do palco e a festa tinha se mudado para a pista.",
+  "story": "Comecei a filmar ainda de dia, entre a churrasqueira, o balcão e as mesas do Recanto. À noite, acompanhei os músicos no palco e a festa na pista. Reuni os bastidores, a comida e os shows em um vídeo de melhores momentos para a NT Eventos.",
   "seconds": 82,
   "vertical": true,
   "at": 24.221,
@@ -296,7 +296,7 @@ const films = [
   "seg": "Festas e celebrações",
   "brand": "October Beef · NT Eventos",
   "title": "A volta do October Beef",
-  "story": "Quem esteve no Recanto em 2018 e 2019 pode se procurar nas primeiras cenas. Abri a chamada com os encontros anteriores e dei a tela inteira às palavras que anunciavam a terceira edição da festa em Patrocínio.",
+  "story": "Para anunciar a volta do October Beef, recuperei cenas das festas de 2018 e 2019. A montagem também foi uma forma de agradecer a quem esteve nas primeiras edições e convidar o público para a terceira, no Recanto, em Patrocínio.",
   "seconds": 30,
   "vertical": true,
   "at": 6.314,
@@ -309,7 +309,7 @@ const films = [
   "seg": "Música e cultura",
   "brand": "Champions Beer · NT Eventos",
   "title": "Uma tarde que virou show",
-  "story": "No começo, estamos do lado de fora do Recanto. Na montagem do Champions Beer, fui encurtando a distância entre os amigos na entrada e os músicos no palco. Para o último corte, virei a atenção de volta para a pista.",
+  "story": "Da chegada dos primeiros grupos ao Recanto até a pista cheia, filmei os melhores momentos do Champions Beer. Na montagem, alternei as atrações no palco com as reações do público. A NT Eventos queria mostrar como foi a festa e despertar o interesse pelas próximas edições.",
   "seconds": 101,
   "vertical": false,
   "at": 55.246,
@@ -335,7 +335,7 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "Cachaça Onda Clara",
   "title": "Como reconhecer uma boa cachaça?",
-  "story": "Repare no caminho que a bebida faz pela parede da taça. Dei tempo para acompanhar esse movimento enquanto a locução fala da transparência da cachaça e dos aromas que a madeira deixa nela.",
+  "story": "O que a cor, a transparência e o aroma dizem sobre uma cachaça? Filmei a bebida de perto, acompanhando o movimento na taça enquanto a locução apresenta essas características. A ideia era ajudar o público a escolher entre os rótulos da Onda Clara e estimular as vendas.",
   "seconds": 43,
   "vertical": true,
   "at": 1.915,
@@ -348,7 +348,7 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "Cachaça Onda Clara",
   "title": "Carvalho Francês, safra de 2012",
-  "story": "A luz natural atravessa a cachaça e deixa o rótulo vermelho em primeiro plano. A locução descreve o sabor da Onda Clara envelhecida em carvalho francês. No fim, a câmera se aproxima da garrafa deitada sobre o barril e a gente descobre o ano da safra.",
+  "story": "A safra de 2012 da Onda Clara ainda estava disponível quando produzi este vídeo de 17 segundos. Para incentivar as vendas dessa edição especial envelhecida em carvalho francês, filmei a garrafa junto ao barril e encerrei com um detalhe do rótulo que revela o ano da safra.",
   "seconds": 17,
   "vertical": true,
   "at": 2.214,
@@ -361,7 +361,7 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "Cachaça Onda Clara",
   "title": "Doze segundos de luz no copo",
-  "story": "No jardim, esperei a luz passar pelo vidro. O dourado muda de lugar enquanto a cachaça sai da garrafa e enche o copo. Mantive o rótulo da Onda Clara no quadro durante o movimento.",
+  "story": "Montei um cenário simples no jardim para apresentar a Onda Clara Ouro nos Stories. Em 12 segundos, explorei a luz natural e os ângulos da câmera para realçar o tom dourado da cachaça enquanto ela passa da garrafa para o copo.",
   "seconds": 12,
   "vertical": true,
   "at": 3.548,
@@ -374,7 +374,7 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "Cachaça Onda Clara",
   "title": "A coleção da Onda Clara em meio minuto",
-  "story": "Dos barris para a prateleira, as garrafas vão mudando de tamanho e de cenário. Reservei a última tela para reunir a coleção. Ali dá para comparar as miniaturas com as opções para presente.",
+  "story": "Aproveitei uma música que estava em alta nos Reels para apresentar a linha da Onda Clara. Cortei as cenas no ritmo da faixa, alternando rótulos, formatos e tamanhos. No fim, reuni as garrafas lado a lado para facilitar a escolha de quem queria comprar ou presentear.",
   "seconds": 31,
   "vertical": true,
   "at": 29.479,
@@ -387,11 +387,11 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "Coopatos",
   "title": "O doce de leite de Patos de Minas",
-  "story": "Em Minas, a gente leva um agrado na mala. No filme da Coopatos, é um pote de doce de leite. Filmei as ruas de Patos de Minas e a fábrica da cooperativa que 76 produtores fundaram em 1957. A cena que mais diz de onde eu venho dura só um instante. É a colher entrando no pote.",
+  "story": "O que faz de um doce uma lembrança de Minas? Filmei as ruas de Patos de Minas, a fábrica da Coopatos e a família reunida à mesa. Ao apresentar a linha de doces da cooperativa, quis mostrar por que o doce de leite merece ser reconhecido como um símbolo mineiro.",
   "seconds": 167,
   "vertical": false,
   "at": 91.229,
-  "credit": "Captação e edição por Alex Souza"
+  "credit": "Captação e edição por Alex Souza · Stúdio Z"
  },
  {
   "id": 32,
@@ -400,7 +400,7 @@ const films = [
   "seg": "Festas e celebrações",
   "brand": "Marcella · 15 anos",
   "title": "Uma homenagem para Marcella",
-  "story": "A família abre o filme falando com Marcella. Entre a dança e o bolo, deixei a mensagem seguir no tempo de quem a gravou. Quando as amigas entram para a coreografia, a música assume o comando da montagem.",
+  "story": "A voz da família abre o curta dos 15 anos da Marcella. Deixei a homenagem acompanhar as imagens da festa até a música ganhar espaço com a coreografia das amigas. Filmei a noite inteira e cuidei da montagem e da edição do curta.",
   "seconds": 235,
   "vertical": false,
   "at": 69.341,
@@ -452,7 +452,7 @@ const films = [
   "seg": "Festas e celebrações",
   "brand": "NT Eventos",
   "title": "Tardezinha da NT",
-  "story": "O agradecimento que costuma vir no fim abre o filme. Depois da fala da organizadora, voltei à chegada dos convidados, ao preparo do churrasco e à música na pista. O encerramento ficou para as empresas que apoiaram a festa.",
+  "story": "Abri o vídeo com o agradecimento da organizadora e voltei ao começo da festa. Da chegada dos convidados ao churrasco e à pista de dança, filmei e editei os melhores momentos da Tardezinha da NT. Reservei o encerramento para os parceiros do evento.",
   "seconds": 104,
   "vertical": false,
   "at": 13.304,
@@ -465,11 +465,11 @@ const films = [
   "seg": "Música e cultura",
   "brand": "Renascer Natalino · Patos de Minas",
   "title": "As luzes que uma menina queria de volta",
-  "story": "Uma menina sente falta das luzes de Natal nas ruas de Patos de Minas. Enquanto ela imagina a cidade acesa, os enfeites na mesa se misturam às lembranças de uma ceia. A chamada do Renascer Natalino deixa a continuação para o sábado seguinte.",
+  "story": "Uma menina sente falta das luzes de Natal nas ruas de Patos de Minas. Para a campanha Renascer Natalino, contei essa história em um minuto, alternando lembranças da ceia com o que ela imagina para a cidade. Filmei, editei e finalizei o curta, que teve grande repercussão na retomada das celebrações natalinas em Patos.",
   "seconds": 60,
   "vertical": false,
   "at": 2.704,
-  "credit": "Captação e edição por Alex Souza"
+  "credit": "Captação, edição e finalização por Alex Souza"
  },
  {
   "id": 38,
@@ -478,11 +478,11 @@ const films = [
   "seg": "Agronegócio",
   "brand": "Adicosul",
   "title": "A primeira mulher a presidir a Adicosul",
-  "story": "Em 2004, distribuidores de insumos agrícolas de Minas se uniram para representar o setor. Intercalei as imagens de arquivo dos encontros com o depoimento da primeira mulher a presidir a associação. Ela fala do que ocupar esse lugar pode significar para outras mulheres do agro.",
+  "story": "Intercalei o depoimento da primeira mulher a presidir a Adicosul com registros da trajetória da associação. Pesquisei fotos e vídeos em acervos e bancos de imagens, criei as vinhetas e animações e montei o filme em torno das experiências que ela compartilhou.",
   "seconds": 375,
   "vertical": false,
   "at": 329.118,
-  "credit": "Edição por Alex Souza"
+  "credit": "Pesquisa de imagens, animação e edição por Alex Souza"
  },
  {
   "id": 39,
@@ -491,11 +491,11 @@ const films = [
   "seg": "Política",
   "brand": "Béia e Braz Paulo",
   "title": "O jingle na praça",
-  "story": "O mesmo passo reaparece em grupos diferentes a cada volta do refrão. Segui a batida do jingle para cortar entre os rostos, as bandeiras e a praça no videoclipe da campanha municipal de Patos de Minas.",
+  "story": "Editei os programas de TV da campanha de Béia e Braz Paulo em Patos de Minas. Neste clipe, usei o refrão do jingle para marcar os cortes entre diferentes grupos que repetiam a mesma coreografia na praça.",
   "seconds": 64,
   "vertical": false,
   "at": 51.253,
-  "credit": "Edição por Alex Souza"
+  "credit": "Edição por Alex Souza · Stúdio Z"
  },
  {
   "id": 40,
@@ -504,11 +504,11 @@ const films = [
   "seg": "Automotivo",
   "brand": "Pneus Sena Autocentro",
   "title": "Enquanto o carro está na oficina",
-  "story": "A locução fala de pneus, alinhamento e suspensão. A montagem acompanha o caminho de quem entrega o carro para uma revisão até o lugar onde vai esperar pelo serviço. O comercial termina na sala de espera.",
+  "story": "Na edição deste comercial de TV, acompanhei o caminho do cliente na Pneus Sena, da entrada do carro na oficina à sala de espera. Sincronizei as cenas da equipe trabalhando com a locução sobre pneus, alinhamento e suspensão.",
   "seconds": 33,
   "vertical": false,
   "at": 12.351,
-  "credit": "Edição por Alex Souza"
+  "credit": "Edição por Alex Souza · Stúdio Z"
  },
  {
   "id": 41,
@@ -517,11 +517,11 @@ const films = [
   "seg": "Varejo",
   "brand": "Ducks Sports",
   "title": "Feirão de tênis de novembro",
-  "story": "Entre um modelo e outro, abri espaço para ler o preço do tênis de caminhada. O comercial anunciava descontos de até 70% no feirão e terminava com o endereço da loja em Patos de Minas.",
+  "story": "Produzi o comercial de TV do feirão de tênis da Ducks Sports. Em 16 segundos, organizei a entrada dos modelos, dos preços e das datas da promoção. Deixei a tela final para o telefone e o endereço da loja em Patos de Minas.",
   "seconds": 16,
   "vertical": false,
   "at": 4.74,
-  "credit": "Edição por Alex Souza"
+  "credit": "Produção e edição por Alex Souza · Stúdio Z"
  },
  {
   "id": 42,
@@ -530,10 +530,11 @@ const films = [
   "seg": "Música e cultura",
   "brand": "49ª Expo Barbacena",
   "title": "As noites da Expo de 2016",
-  "story": "De 15 a 22 de maio, a 49ª Expo Barbacena recebeu Jorge & Mateus, Matheus & Kauan e o show Cabaré, entre outras atrações. Na chamada de quinze segundos, cada nome entra junto com a data de subir ao palco.",
+  "story": "Para a chamada de TV da 49ª Expo Barbacena, montei uma sequência de shows e vinhetas em 15 segundos. Cada atração entrava em cena com a data da apresentação, de Jorge & Mateus ao show Cabaré.",
   "seconds": 15,
   "vertical": false,
-  "at": 6.904
+  "at": 6.904,
+  "credit": "Edição e vinhetas por Alex Souza · Stúdio Z"
  },
  {
   "id": 43,
