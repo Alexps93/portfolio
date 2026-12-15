@@ -74,6 +74,7 @@ h2{font-size:clamp(54px,7vw,124px);font-weight:800;letter-spacing:-.06em;line-he
 .bio .thought{display:block;color:#e2e2e4}
 .bio .thought strong{display:block;font-size:1.4em;font-weight:800;letter-spacing:-.055em;color:var(--paper);line-height:1.02;margin-bottom:.05em}
 .bio .thought span{font-weight:800}
+.bio-question{display:block;margin-top:.5em;font-weight:750;color:var(--paper);text-wrap:balance}
 .bio .thought+.thought{margin-top:.6em}
 .bio>div:first-child p{letter-spacing:-.012em;color:#c3c3c8;line-height:1.5;font-size:clamp(16px,1.25vw,21px)}
 .bio p,.story p{font-size:clamp(17px,1.4vw,23px);letter-spacing:-.023em;color:#d5d5d8;line-height:1.6;max-width:46ch}
@@ -127,3 +128,5 @@ h1{font-size:clamp(66px,20.5vw,132px);margin-top:.19em;line-height:.88}
 #full .next,#full .prev{top:auto;bottom:14px}#full img{padding-block:56px 64px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}#motion{display:none}.tape{overflow:auto}.rail button[aria-hidden]{display:none}}
+
+#agency-title{line-height:1.2;text-wrap:balance}
