@@ -1,0 +1,187 @@
+#trajetoria{margin:clamp(58px,6.6vw,116px) auto 0}
+#trajetoria .metrics-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+#trajetoria .label{margin:0;line-height:1.4}
+#trajetoria svg{width:1.28em;height:1.28em;flex-shrink:0;stroke:var(--acid);stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.7}
+#trajetoria dl{position:relative;margin:0;display:grid;grid-template-columns:repeat(var(--col),minmax(0,1fr));border-block:1px solid #ffffff35;padding:clamp(26px,3vw,52px) 0}
+#trajetoria dl>div{display:flex;flex-direction:column-reverse;justify-content:end;padding-inline:clamp(10px,2vw,35px) 0;border-left:1px solid #ffffff29}
+#trajetoria dl>div:first-child{padding-left:0;border-left:none}
+#trajetoria dd{margin:0 0 .19em -.045em;font:700 clamp(41px,5.15vw,88px)/1.1 Space,Manrope,Arial,sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#trajetoria .metric-face{display:inline-block}
+#trajetoria .metric-plus{display:inline-block;color:var(--acid);font-weight:500;margin-right:.055em}
+.metric-spoken{clip-path:inset(50%);position:absolute;overflow:hidden;height:1px;width:1px}
+#trajetoria dt{display:flex;gap:.55em;align-items:center;font:500 clamp(14px,1.22vw,20px)/1.4 Manrope,Arial,sans-serif;letter-spacing:-.02em;color:#e1e1e4}
+#trajetoria+#projetos{padding-top:clamp(60px,6vw,110px)}
+@media(max-width:850px){
+ #trajetoria dl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
+ #trajetoria dl>div{padding-left:4vw}
+ #trajetoria dl>div:nth-child(odd){padding-left:0;border-left:none}
+ #trajetoria dd{font-size:clamp(35px,10vw,72px)}
+ #trajetoria dt{font-size:clamp(12px,3.48vw,17px);gap:.4em}
+ #trajetoria .label{font-size:11px;letter-spacing:.105em}
+}
+@media(prefers-reduced-motion:no-preference){
+ #trajetoria .counting:before{content:'';position:absolute;inset:-1px 0 auto;height:1px;transform-origin:left;background:linear-gradient(90deg,#d1ff4538,var(--acid));box-shadow:0 0 9px #d1ff4580;animation:traceCount 1.95s ease-out both}
+ #trajetoria .counting>div{animation:rise .5s calc(var(--i)*100ms) both}
+ #trajetoria .counting .metric-plus{animation:plusIn .63s cubic-bezier(.2,.72,.28,1.22) calc(var(--i)*100ms) both}
+ #trajetoria .counting .metric-face{animation:finishCount .5s ease-out calc(1.34s + var(--i)*100ms) both}
+ @keyframes traceCount{0%{transform:scaleX(0);opacity:0}14%,76%{opacity:1}88%,100%{transform:scaleX(1)}100%{opacity:0}}
+ @keyframes plusIn{from{transform:scale(.25) rotate(-90deg)}65%{transform:scale(1.15) rotate(5deg);text-shadow:0 0 24px #d1ff4577}to{transform:none}}
+ @keyframes finishCount{0%,100%{transform:none}32%{transform:scale(1.035);text-shadow:0 0 26px #d1ff454a}}
+}
+#menuToggle{display:none}
+header{z-index:5}
+header nav{margin:0;gap:clamp(16px,2vw,36px)}
+#habilidades{display:grid;grid-template-columns:40% 1fr;gap:7%;align-items:start}
+#habilidades h2,#experiencias h2{margin:16px 0 22px}
+.mission p,#experiencias p,.contactBox p{font-size:clamp(16px,1.36vw,22px);line-height:1.6;letter-spacing:-.02em;max-width:40ch;color:#d1d1d6}
+#skills-list{display:grid;gap:12px}
+#skills-list details{width:var(--len);max-width:100%;transition:width .3s}
+#skills-list details[open],#skills-list details:hover{width:100%}
+#skills-list summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:17px 22px;gap:12px;background:var(--paper);color:var(--dark);font:700 clamp(14px,1.21vw,21px)/1.3 Space;letter-spacing:.06em;text-transform:uppercase;list-style:none;border-radius:6px}
+#skills-list summary::-webkit-details-marker{display:none}
+#skills-list summary i{font:400 23px/1 Manrope}
+#skills-list summary i:after{content:'+'}
+#skills-list details[open] i:after{content:'−'}
+#skills-list details[open] summary{background:var(--acid);border-radius:6px 6px 0 0}
+#skills-list details>div{background:#242427;border-radius:0 0 6px 6px;padding:20px 23px;font-size:15px}
+#skills-list details b{font-weight:800}
+#skills-list details p{margin:8px 0 15px;color:#d1d1d3;line-height:1.55}
+#skills-list button{color:var(--acid);text-align:left;font-weight:700}
+#skills-list button:hover{text-decoration:underline}
+#experiencias{background:var(--paper);color:var(--dark);color-scheme:light}
+#experiencias h2{margin-top:0}
+#experiencias h2 span{color:#7b982a}
+#experiencias p{max-width:58ch;color:#414145}
+.career{--circle:clamp(54px,4.5vw,68px);margin:36px 0 0;font-size:clamp(15px,1.32vw,21px)}
+.career>div{display:grid;grid-template-columns:var(--circle) 1fr;align-items:center;column-gap:clamp(20px,2.5vw,40px);position:relative}
+.career>div::before{content:"";position:absolute;inset:0 auto 0 calc(var(--circle)/2 - 1px);width:2px;background:var(--dark)}
+.career>div:first-child::before{top:50%}
+.career>div:last-child::before{bottom:50%}
+.career dt{grid-row:1;position:relative;display:grid;place-items:center;height:var(--circle);border-radius:50%;border:2px solid var(--dark);background:var(--paper);font:700 clamp(14px,1.15vw,18px)/1 Space,Manrope,sans-serif;letter-spacing:-.035em}
+.career>div:first-child dt{background:var(--acid)}
+.career dd{grid-column:2;display:grid;grid-template-columns:40% 1fr;align-items:center;gap:18px;margin:0;min-height:calc(var(--circle) + 24px);padding:14px 0;color:#414145}
+.career>div+div dd:first-of-type{border-top:1px solid #14141626}
+.career strong{font-weight:800;color:var(--dark)}
+#formacao h3{color:#616167;font:700 12px Space;letter-spacing:.16em;text-transform:uppercase}
+#formacao{margin-top:40px;color:#505055}
+#formacao dl{margin:16px 0 0;display:grid;gap:9px;font-size:clamp(14px,1.06vw,17px)}
+#formacao dl>div{display:grid;grid-template-columns:24% 1fr;gap:16px}
+#formacao dt{font-weight:800;color:var(--dark)}
+#formacao dd{margin:0;max-width:80ch}
+#formacao span{font-weight:700}
+.contactBox{display:grid;grid-template-columns:1fr .95fr;gap:7vw;align-items:start;color-scheme:light}
+.contactBox h2{font-size:clamp(52px,6.8vw,118px);line-height:.98;margin:22px 0}
+.contactBox p{color:#2a310e;max-width:32ch}
+.direct{display:grid;gap:12px;justify-items:start;margin-top:30px}
+.direct a{text-decoration:underline;text-underline-offset:4px}
+#contactForm{display:grid;min-width:0;gap:8px}
+#contactForm label{font-size:14px;font-weight:800}
+#contactForm input,#contactForm textarea,#contactForm select{font:500 16px Manrope;display:block;width:100%;min-width:0;resize:vertical;padding:14px;background:#ffffff66;border:1px solid #36401765;color:#151517;border-radius:8px;margin-bottom:10px}
+#contactForm ::placeholder{color:#445028}
+#contactForm input:focus,#contactForm textarea:focus,#contactForm select:focus{outline:2px solid #141416}
+#contactForm button{margin-top:3px}
+#contactForm small{font-size:13px}
+@media(prefers-reduced-motion:no-preference){
+#habilidades.entered details{animation:none}
+@keyframes slide-bar{from{opacity:0;transform:translateX(24px)}}
+}
+@media(max-width:1100px){
+header .linkedin{display:none}
+header{justify-content:space-between;gap:16px}
+#habilidades{gap:4%;grid-template-columns:42% 1fr}
+}
+@media(max-width:900px){
+#menuToggle{display:block;border-radius:80px;padding:10px 17px;border:1px solid #ffffff60;font:700 14px Manrope}
+header nav{position:absolute;display:none;inset:calc(100% - 2px) 0 auto;border:1px solid #ffffff36;border-radius:15px;padding:14px;background:#161618;box-shadow:0 20px 45px #0008}
+header nav.shown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+header nav.shown a{display:block;padding:12px;font-size:14px}
+.contactBox{gap:36px}
+#habilidades h2{font-size:5.65vw}
+#skills-list summary{padding:15px 17px}
+}
+@media(max-width:760px){
+#habilidades,.contactBox{grid-template-columns:1fr;gap:26px}
+#habilidades h2{font-size:clamp(40px,10vw,64px)}
+#skills-list summary{letter-spacing:.02em;gap:8px;padding:14px}
+#skills-list details>div{padding:16px;font-size:14px}
+.career{--circle:48px;margin-top:24px}
+.career>div{column-gap:16px}
+.career dd{grid-template-columns:1fr;align-content:center;gap:3px;font-size:14px}
+.career strong{font-size:16px}
+#formacao dl>div{display:block}
+#formacao dt{margin-bottom:2px}
+#formacao{margin-top:30px}
+#contato{padding-top:56px}
+.contactBox h2{font-size:clamp(50px,12vw,70px)}
+.direct{margin-top:18px}
+#contactForm button{width:100%;justify-content:space-between}
+}
+#caseMedia{padding:0 24px 24px}
+#caseMedia h3{font-size:19px;margin-block:22px 14px}
+#caseMedia>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px}
+#caseMedia .eyebrow,#caseMedia .reel small{display:none}
+#caseMedia .reel b{font-size:16px;letter-spacing:-.025em}
+#caseMedia .still{margin-bottom:8px}
+#caseMedia .play{width:32px;height:32px;font-size:11px;left:8px;bottom:8px}
+#caseMedia time{font-size:12px;bottom:8px;right:8px}
+#caseMedia:focus{outline:0}
+#caseMedia{scroll-margin-top:80px}
+.reel{content-visibility:auto;contain-intrinsic-size:auto 320px}
+#caseMedia .reel{contain-intrinsic-size:auto 190px}
+@media(max-width:980px){#caseMedia>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#caseMedia{padding:0 14px 18px}#caseMedia>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}#caseMedia .reel b{font-size:14px}#caseMedia .play{width:25px;height:25px}#caseMedia .reel{contain-intrinsic-size:auto 132px}}
+#habilidades{grid-template-columns:36% minmax(0,1fr);gap:7%}
+#habilidades h2{font-size:clamp(44px,5.35vw,90px)}
+#habilidades .mission p{max-width:34ch}
+#skills-list{gap:13px}
+#skills-list details,#skills-list details[open],#skills-list details:hover{width:100%}
+#skills-list summary,#skills-list details[open] summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px;cursor:pointer;padding:0;background:none;border:0;list-style:none;color:var(--paper);font:600 clamp(15px,1.2vw,21px)/1.3 Space;text-transform:uppercase;letter-spacing:.05em;border-radius:0}
+#skills-list summary i{font:400 25px/1 Space;color:#bbb}
+#skills-list summary:focus-visible{outline:2px solid var(--acid);outline-offset:4px}
+#skills-list details[open] summary,#skills-list summary:hover,#skills-list summary:hover i{color:var(--acid)}
+
+#skills-list .track{grid-column:1/-1;display:block;height:51px;min-width:0}
+#skills-list .route{display:block;width:100%;height:100%;overflow:visible}
+.route .tail{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.7px}
+.route .aura{stroke:var(--acid);opacity:.37;filter:blur(4px);stroke-width:5px}
+.route .dust{fill:#eeffb3}
+.route .capsule{filter:drop-shadow(0 2px 3px #0006)}
+#skills-list details>div{margin-bottom:16px;border-radius:8px}
+#habilidades.entered details{animation:none}
+#skills-list details{transition:none}
+@media(max-width:900px){#habilidades{grid-template-columns:1fr;gap:36px}#habilidades h2{font-size:clamp(44px,9vw,70px)}#habilidades .mission p{max-width:50ch}}
+@media(max-width:620px){
+ #skills-list{gap:11px}
+ #skills-list summary,#skills-list details[open] summary{font-size:14px;letter-spacing:.02em;gap:2px}
+ 
+ #skills-list .track{height:43px}
+ 
+}
+#caseMedia>div:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+#caseMedia>div:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1050px){#caseMedia>div:has(>:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#caseMedia>div:has(>:nth-child(5):last-child),#caseMedia>div:has(>:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+#caseMedia>div:has(>:only-child){grid-template-columns:minmax(0,360px)}
+
+
+#outcome{margin-top:20px;border-left:3px solid var(--acid);padding:3px 0 3px 16px}
+#outcome strong{color:var(--acid);font:600 12px Space;letter-spacing:.09em;text-transform:uppercase}
+#outcome p{margin:5px 0 0;font-size:15px;line-height:1.5}
+#viaSummary{max-width:72ch;line-height:1.6;color:#cfcfd4;margin:-6px 0 25px}
+#skills-list details p{margin-bottom:0}
+
+.route .travel-light{fill:none;stroke:#f6ffd5;stroke-width:2.2px;stroke-linecap:round;stroke-dasharray:12 42 3 143;opacity:.86}
+#skills-list .tools{margin:14px 0 0;display:grid}
+#skills-list .tools div{display:grid;grid-template-columns:minmax(110px,35%) 1fr;gap:12px;border-top:1px solid #ffffff23;padding:10px 0}
+#skills-list .tools div:last-child{padding-bottom:0}
+#skills-list .tools dt{font-weight:700;color:var(--acid);font-size:14px}
+#skills-list .tools dd{margin:0}
+#skills-list details>div p{margin:0}
+@media(max-width:580px){#skills-list .tools div{grid-template-columns:1fr;gap:3px}}
+@media(prefers-reduced-motion:reduce){.travel-light{display:none}}
+.maintext p{text-wrap:balance}
+.maintext p strong{display:block;font-weight:750;color:var(--paper);margin-bottom:.18em}
+.bio p,.mission p,#experiencias p,.contactBox p,.story p{text-wrap:pretty}
+.story-link{color:var(--acid);text-decoration:underline;text-underline-offset:.17em;letter-spacing:inherit}
+.story-link:hover{color:var(--paper)}
+#trajetoria .label i{flex:none}
