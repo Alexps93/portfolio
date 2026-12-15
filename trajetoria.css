@@ -32,8 +32,9 @@
 header{z-index:5}
 header nav{margin:0;gap:clamp(16px,2vw,36px)}
 #habilidades{display:grid;grid-template-columns:40% 1fr;gap:7%;align-items:start}
-#habilidades h2,#experiencias h2{margin:16px 0 22px}
-.mission p,#experiencias p,.contactBox p{font-size:clamp(16px,1.36vw,22px);line-height:1.6;letter-spacing:-.02em;max-width:40ch;color:#d1d1d6}
+#habilidades h2{margin:16px 0 0}
+#experiencias h2{margin:16px 0 22px}
+#experiencias p,.contactBox p{font-size:clamp(16px,1.36vw,22px);line-height:1.6;letter-spacing:-.02em;max-width:40ch;color:#d1d1d6}
 #experiencias{background:var(--paper);color:var(--dark);color-scheme:light}
 #experiencias h2{margin-top:0}
 #experiencias h2 span{color:#7b982a}
@@ -44,17 +45,20 @@ header nav{margin:0;gap:clamp(16px,2vw,36px)}
 .career>div:first-child::before{top:50%}
 .career>div:last-child::before{bottom:50%}
 .career dt{grid-row:1;position:relative;display:grid;place-items:center;height:var(--circle);border-radius:50%;border:2px solid var(--dark);background:var(--paper);font:700 clamp(14px,1.15vw,18px)/1 Space,Manrope,sans-serif;letter-spacing:-.035em}
-.career>div:first-child dt{background:var(--acid)}
 .career dd{grid-column:2;display:grid;grid-template-columns:40% 1fr;align-items:center;gap:18px;margin:0;min-height:calc(var(--circle) + 24px);padding:14px 0;color:#414145}
 .career>div+div dd:first-of-type{border-top:1px solid #14141626}
 .career strong{font-weight:800;color:var(--dark)}
-#formacao h3{color:#616167;font:700 12px Space;letter-spacing:.16em;text-transform:uppercase}
-#formacao{margin-top:40px;color:#505055}
-#formacao dl{margin:16px 0 0;display:grid;gap:9px;font-size:clamp(14px,1.06vw,17px)}
-#formacao dl>div{display:grid;grid-template-columns:24% 1fr;gap:16px}
-#formacao dt{font-weight:800;color:var(--dark)}
-#formacao dd{margin:0;max-width:80ch}
-#formacao span{font-weight:700}
+#formacao{--icon:clamp(48px,4.5vw,64px);margin-top:clamp(36px,4vw,68px);border-top:1px solid #14141630;padding-top:clamp(25px,2.6vw,44px)}
+#formacao h3{margin:0;font-size:clamp(26px,2.5vw,42px);letter-spacing:-.045em;line-height:1.15}
+#formacao dl{display:grid;grid-template-columns:40% 1fr;margin:clamp(22px,2vw,34px) 0 0;line-height:1.55;font-size:clamp(15px,1.1vw,18px);color:#414145}
+#formacao dl>div{position:relative;padding-inline:calc(var(--icon) + 18px) 24px}
+#formacao dl>div+div{border-left:1px solid #14141626;margin-left:clamp(20px,3vw,52px);padding-left:calc(var(--icon) + 18px + clamp(20px,3vw,52px));padding-right:0}
+#formacao dt{font-weight:800;font-size:clamp(18px,1.38vw,23px);color:var(--dark);letter-spacing:-.025em}
+#formacao svg{position:absolute;left:0;top:1px;width:var(--icon);height:var(--icon);padding:calc(var(--icon)*.215);border-radius:50%;background:#e7f4bd;stroke:var(--dark);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#formacao dl>div+div svg{left:clamp(20px,3vw,52px)}
+#formacao dd{margin:3px 0 0;text-wrap:pretty}
+#formacao span{display:flex;align-items:center;gap:7px;margin-top:6px;font-weight:750;font-size:.88em;color:#48620c}
+#formacao span::before{content:"";width:7px;height:7px;border-radius:50%;background:#7b982a}
 .contactBox{display:grid;grid-template-columns:1fr .95fr;gap:7vw;align-items:start;color-scheme:light}
 .contactBox h2{font-size:clamp(52px,6.8vw,118px);line-height:.98;margin:22px 0}
 .contactBox p{color:#2a310e;max-width:32ch}
@@ -66,7 +70,6 @@ header nav{margin:0;gap:clamp(16px,2vw,36px)}
 #contactForm ::placeholder{color:#445028}
 #contactForm input:focus,#contactForm textarea:focus,#contactForm select:focus{outline:2px solid #141416}
 #contactForm button{margin-top:3px}
-#contactForm small{font-size:13px}
 @media(max-width:1100px){
 header .linkedin{display:none}
 header{justify-content:space-between;gap:16px}
@@ -87,9 +90,9 @@ header nav.shown a{display:block;padding:12px;font-size:14px}
 .career>div{column-gap:16px}
 .career dd{grid-template-columns:1fr;align-content:center;gap:3px;font-size:14px}
 .career strong{font-size:16px}
-#formacao dl>div{display:block}
-#formacao dt{margin-bottom:2px}
-#formacao{margin-top:30px}
+#formacao dl{grid-template-columns:1fr;gap:24px}
+#formacao dl>div,#formacao dl>div+div{margin:0;border:0;padding:0 0 0 calc(var(--icon) + 16px)}
+#formacao dl>div+div svg{left:0}
 #contato{padding-top:56px}
 .contactBox h2{font-size:clamp(50px,12vw,70px)}
 .direct{margin-top:18px}
@@ -111,7 +114,7 @@ header nav.shown a{display:block;padding:12px;font-size:14px}
 @media(max-width:700px){#caseMedia{padding:0 14px 18px}#caseMedia>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}#caseMedia .reel b{font-size:14px}#caseMedia .play{width:25px;height:25px}#caseMedia .reel{contain-intrinsic-size:auto 132px}}
 #habilidades{grid-template-columns:36% minmax(0,1fr);gap:7%}
 #habilidades h2{font-size:clamp(44px,5.35vw,90px)}
-#habilidades .mission p{max-width:34ch}
+
 #skills-list{min-width:0}
 #skills-list summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(15px,1.6vw,28px);align-items:center;min-height:clamp(72px,5.8vw,94px);padding:12px 2px;cursor:pointer;list-style:none;color:var(--paper);font:600 clamp(15px,1.2vw,21px)/1.35 Space,Manrope,sans-serif;text-transform:uppercase;letter-spacing:.045em}
 #skills-list summary::-webkit-details-marker{display:none}
@@ -121,14 +124,13 @@ header nav.shown a{display:block;padding:12px;font-size:14px}
 #skills-list details[open] i::after{content:'−'}
 #skills-list details[open] summary,#skills-list summary:is(:focus-visible,:hover),#skills-list details[open] i{color:var(--acid)}
 #skills-list details>div{background:#242427;border-radius:8px;padding:20px 23px;margin:0 0 14px;font-size:15px}
-#skills-list details p{color:#d1d1d3;line-height:1.55}
 .skill-icon{width:clamp(37px,3.05vw,52px);height:auto;aspect-ratio:1;overflow:visible;fill:none;stroke:var(--acid);stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round}
 .skill-icon .light{stroke:var(--paper)}
 .skill-icon .solid{fill:var(--paper);stroke:var(--paper);stroke-width:1.5}
 .skill-icon *{transform-box:fill-box;transform-origin:center}
 .skill-icon .clapper{transform-box:view-box;transform-origin:6px 18px}
 .skill-icon .check,.skill-icon .curve{stroke-dasharray:1 1}
-@media(max-width:900px){#habilidades{grid-template-columns:1fr;gap:36px}#habilidades h2{font-size:clamp(44px,9vw,70px)}#habilidades .mission p{max-width:50ch}}
+@media(max-width:900px){#habilidades{grid-template-columns:1fr;gap:20px}#habilidades h2{font-size:clamp(44px,9vw,70px)}}
 @media(max-width:620px){
  #skills-list summary{font-size:14px;gap:12px;letter-spacing:.02em;min-height:69px}
  #skills-list .skill-icon{width:34px}
@@ -144,18 +146,17 @@ header nav.shown a{display:block;padding:12px;font-size:14px}
 #outcome{margin-top:20px;border-left:3px solid var(--acid);padding:3px 0 3px 16px}
 #outcome strong{color:var(--acid);font:600 12px Space;letter-spacing:.09em;text-transform:uppercase}
 #outcome p{margin:5px 0 0;font-size:15px;line-height:1.5}
-#skills-list details p{margin-bottom:0}
 
-#skills-list .tools{margin:14px 0 0;display:grid}
+#skills-list .tools{margin:0;display:grid}
 #skills-list .tools div{display:grid;grid-template-columns:minmax(110px,35%) 1fr;gap:12px;border-top:1px solid #ffffff23;padding:10px 0}
+#skills-list .tools div:first-child{padding-top:0;border-top:0}
 #skills-list .tools div:last-child{padding-bottom:0}
 #skills-list .tools dt{font-weight:700;color:var(--acid);font-size:14px}
 #skills-list .tools dd{margin:0}
-#skills-list details>div p{margin:0}
 @media(max-width:580px){#skills-list .tools div{grid-template-columns:1fr;gap:3px}}
 .maintext p{text-wrap:balance}
 .maintext p strong{display:block;font-weight:750;color:var(--paper);margin-bottom:.18em}
-.bio p,.mission p,#experiencias p,.contactBox p,.story p{text-wrap:pretty}
+.bio p,#experiencias p,.contactBox p,.story p{text-wrap:pretty}
 .maintext .work-link{position:relative;z-index:1;width:fit-content;max-width:100%;padding-block:5px;margin-block:-5px}
 .maintext .work-link i{flex:none}
 .maintext .bio-link{display:inline-block;min-height:24px}

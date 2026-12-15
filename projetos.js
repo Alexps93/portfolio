@@ -3,53 +3,65 @@ const projects = [
   "S.A. Alimentos",
   "Campanhas de produto",
   "Campanhas",
-  "O que o padeiro vê num pacote de farinha?",
-  "Quem compra farinha para trabalhar já está pensando no pão que vai sair do forno. Por isso, nas campanhas da S.A., dei ao produto pronto tanto espaço quanto à embalagem. Na arte do Dia do Waffle, a mistura fica atrás do prato. Na frente, o waffle com morangos.",
-  "Planejei o calendário com as equipes de vendas e marketing. No vídeo do Dia do Sorvete, acompanhei o creme de Ovomaltine pela borda do copo. Para a campanha Cliente Premiado, usei animação para mostrar como uma compra virava números da sorte.",
+  "Uma Kombi, uma bandeja de ovos e o começo da S.A.",
+  "Para o Dia Mundial do Ovo, voltei a 1997. Uma Kombi em frente ao primeiro endereço da distribuidora e uma bandeja de ovos contam como a S.A. começou. Em outras peças, mostrei o que vai à mesa, da geleia de pimenta sobre o queijo ao drinque com xarope DaVinci.",
+  "Planejei o calendário com as equipes de vendas e marketing. Na oficina de Páscoa, acompanhei as crianças montando os próprios ovos de chocolate. Já na campanha Cliente Premiado, usei animação para mostrar como uma compra virava números da sorte.",
   [
-   188,
-   191,
-   163,
-   167,
-   164,
-   172,
-   185,
-   187
+   "sa-ovo",
+   "sa-davinci",
+   "sa-quaresma",
+   "sa-rancheiro",
+   "sa-della-crema",
+   "sa-aparecida",
+   "sa-bom-principio",
+   "sa-bombom",
+   "sa-bem-brasil",
+   "sa-super-pao"
   ],
   [
-   "Waffle e embalagem da mistura",
-   "Creme de avelã e aplicações em confeitaria",
-   "Pão de queijo na mesa",
-   "Dia Mundial do Pão",
-   "Dia do Brigadeiro",
-   "Farinha e pães de trigo",
-   "Dia do Chocolate",
-   "Dia do Donut"
+   "Dia Mundial do Ovo · A primeira Kombi e o início da S.A. Alimentos em 1997",
+   "DaVinci Gourmet · Xaropes de gengibre, laranja sanguínea e amora",
+   "Quaresma · Filé de tilápia na frigideira",
+   "Rancheiro · Escolha dos biscoitos na gôndola",
+   "Della Crema · Creme culinário e nhoque ao molho",
+   "Homenagem aos 104 anos de Aparecida de Goiânia",
+   "Bom Princípio · Geleia de pimenta sobre queijo e torradas",
+   "Dia do Chocolate · Receita de bombom de banana com creme crocante",
+   "Bem Brasil · Batatas fritas e aperitivos",
+   "Super Pão · Óleo emulsificante para panificação"
   ],
   "#512d21"
  ],
  [
   "Vida Contabilidade",
-  "Redes sociais e site",
+  "Site e redes sociais",
   "Sites",
-  "A pergunta que chega ao escritório",
-  "Como evitar a malha fina? O que muda para o MEI com uma regra nova? Usei essas perguntas como ponto de partida para as pautas e as artes da Vida Contabilidade. Na campanha de regularização de obras, a dúvida sobre a contratação da mão de obra virou vídeo.",
-  "Também criei o site do escritório e uma ferramenta que reúne notícias de fontes oficiais e sugere pautas. Antes de publicar, a equipe revisa o texto e confere como ele vai aparecer no site e no Instagram.",
+  "Do escritório para as redes sociais",
+  "Criei o site da Vida Contabilidade e uma ferramenta que reúne notícias de fontes oficiais e sugere pautas. A equipe revisa cada texto e confere como ele vai aparecer no site e no Instagram.",
+  "Posso pagar uma conta pessoal com o dinheiro da empresa? Perguntas como essa viraram artes para as redes sociais. Na campanha de regularização de obras, a dúvida sobre a contratação de mão de obra virou vídeo.",
   [
    "s0",
    "s3",
-   231,
-   226,
-   227,
-   228
+   "vida-leao",
+   "vida-obra",
+   "vida-servicos",
+   "vida-contador",
+   "vida-contas",
+   "vida-simples",
+   "vida-cliente",
+   "vida-irpf"
   ],
   [
    "Página inicial do escritório",
    "Central de notícias e filtros de leitura",
-   "Imposto de Renda",
-   "Comunicação para MEI",
-   "Conteúdo para empresários",
-   "Comunicação para profissionais da saúde"
+   "Imposto de Renda · Não deixe o Leão tirar o seu sono",
+   "Contabilidade na construção civil · Construa com segurança",
+   "Gestão financeira para prestadores de serviços",
+   "22 de setembro · Homenagem ao Dia do Contador",
+   "Conta da empresa e conta pessoal · Como separar as finanças",
+   "Simples Nacional 2027 · Campanha sobre a prorrogação dos prazos",
+   "15 de setembro · Homenagem ao Dia do Cliente",
+   "IRPF · Despesas com educação de pessoas autistas"
   ],
   "#143c52",
   "https://www.vidacontabilidade.com.br/"
@@ -97,24 +109,28 @@ const projects = [
   "Excelência Distribuidora",
   "Identidade e varejo",
   "Campanhas",
-  "Quem vende também precisa conhecer o produto",
-  "Uma oferta de Black Friday precisa mostrar de imediato quanto custa e em que condições dá para comprar. Já no encontro com a Intelbras, havia tempo para ver os equipamentos de perto e ouvir as dúvidas de quem ia revendê-los.",
-  "Nos eventos, gravei entrevistas com a fabricante e a distribuidora e fotografei as demonstrações. Também trabalhei na identidade visual e nas peças de campanha para as lojas.",
+  "Dos encontros na loja às campanhas de varejo",
+  "Nos encontros com a Intelbras, filmei as demonstrações e entrevistei quem fabrica e quem vende os equipamentos. Para divulgar o plantão da Garen, reuni na mesma arte os produtos, a foto do técnico e os horários de cada loja.",
+  "Também criei as peças da campanha Torra Torra e os comunicados para a equipe. Um deles anunciava o ensaio fotográfico para os novos crachás.",
   [
+   "exc-goiania",
    89,
-   87,
-   95,
    90,
-   86,
-   94
+   "exc-plantao",
+   "exc-garen",
+   "exc-crachas",
+   "exc-volus",
+   "exc-wellhub"
   ],
   [
-   "Campanha de ofertas",
-   "Seleção de produtos em promoção",
-   "Black Friday",
-   "Aplicativo para clientes",
-   "Dia do Vendedor",
-   "Dia dos Pais"
+   "Aniversário de Goiânia · A história da distribuidora na cidade",
+   "Torra Torra · Campanha de ofertas da Excelência",
+   "Volta do aplicativo · Consulta de estoque, preços e orçamentos",
+   "Plantão técnico da Garen na matriz e na filial",
+   "Campanha de parcelamento da linha Garen",
+   "Comunicação interna · Novos crachás e ensaio da equipe",
+   "Benefícios da equipe · Cartão flexível Vólus",
+   "Benefícios da equipe · Apresentação do Wellhub"
   ],
   "#a54715"
  ],
@@ -149,22 +165,26 @@ const projects = [
   "Campanhas",
   "A cor que o tempo deixa no copo",
   "Na Onda Clara, parte da história da bebida está na madeira em que ela envelhece. No filme que gravei no jardim, procurei o ângulo em que a luz atravessa o vidro e desenha o dourado no copo.",
-  "Nos anúncios de degustação, usei fundos escuros e luz quente. Na peça de verão, o sol bate na mesa. Junto da garrafa, um coco e um copo cheio de gelo e limão. Lá atrás, o mar.",
+  "Nas artes da linha Ouro, usei luz quente e fundos escuros. Para a Prata, levei a garrafa à praça. Quem é de Patos de Minas reconhece a cidade pelas palmeiras e pelas torres da igreja ao fundo.",
   [
    12,
    15,
-   18,
    14,
    16,
-   17
+   17,
+   "onda-patense",
+   "onda-patos",
+   "onda-loja"
   ],
   [
-   "Garrafa e copo sob luz dourada",
-   "Drinque sob luz azul e rosa",
-   "Campanha de verão",
-   "Dia Nacional da Cachaça",
-   "Carvalho americano",
-   "Produto e identidade regional"
+   "Onda Clara Ouro · Carvalho francês e amburana",
+   "Sua noite merece · Drinque sob luz azul e rosa",
+   "Dia Nacional da Cachaça · A luz atravessa o copo",
+   "Onda Clara Ouro · Carvalho americano",
+   "É de Patos, é de Minas · Onda Clara Prata na praça",
+   "Valorize o que é nosso · A cachaça patense",
+   "Homenagem aos 132 anos de Patos de Minas",
+   "Loja online · Entregas em todo o Brasil"
   ],
   "#352c27"
  ],
@@ -258,7 +278,7 @@ const projects = [
   "Saúde e identidade visual",
   "Campanhas",
   "O verde e o rosa do Manoel Dias",
-  "Na primeira peça, a notícia da mudança ocupava quase a página inteira. Participei da renovação da identidade do Manoel Dias e criei a campanha para apresentar a nova marca a quem já frequentava o laboratório.",
+  "Participei da renovação da identidade do Manoel Dias. Na campanha de lançamento, usei o verde e o rosa da marca nas letras do anúncio. Na foto da recepção, dá para ver como o símbolo ficou na parede atrás do balcão.",
   "No Janeiro Branco, deixei a pergunta “O que fazer agora?” logo abaixo da mensagem sobre saúde mental. No Carnaval, preparei dicas para os dias de festa.",
   [
    112,
@@ -267,7 +287,8 @@ const projects = [
    111,
    113,
    116,
-   117
+   117,
+   "lmd-recepcao"
   ],
   [
    "Apresentação da nova marca",
@@ -276,7 +297,8 @@ const projects = [
    "Programa de melhoria contínua",
    "Dia Mundial de Luta contra a Aids",
    "Dia da Mulher",
-   "Aniversário de Patos de Minas"
+   "Aniversário de Patos de Minas",
+   "A nova recepção do Laboratório Manoel Dias · Espaço amplo, acolhedor e renovado"
   ],
   "#754059"
  ],

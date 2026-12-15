@@ -17,15 +17,10 @@
     "Adobe Audition"
    ],
    [
-    "Legendas animadas",
-    "<strong>Cadência</strong> para gerar e sincronizar legendas com a fala"
-   ],
-   [
     "Exportação e compressão",
     "Adobe Media Encoder, FFmpeg e HandBrake"
    ]
   ],
-  "Já tive quinze segundos para anunciar dois shows na TV. Em outra montagem, precisei dar tempo para uma família contar quinze anos de história. Começo ouvindo o que tenho em mãos. Daí vêm os cortes, a trilha e as animações.",
   "video"
  ],
  [
@@ -44,7 +39,6 @@
     "Excel e PowerPoint"
    ]
   ],
-  "Muitas das minhas pautas nascem de uma conversa com o pessoal de vendas. O que ainda deixa o cliente em dúvida na hora de fechar um pedido? Planejo as publicações a partir dessas dúvidas e acompanho os comentários e os contatos que elas geram.",
   "social"
  ],
  [
@@ -59,7 +53,6 @@
     "Adobe Photoshop"
    ]
   ],
-  "O reflexo do metal pode esconder a cor de uma pedra. Na hora de fotografar, mudo o ângulo até conseguir ver o desenho da joia. No tratamento, confiro se a cor na foto é fiel à da peça.",
   "photo"
  ],
  [
@@ -78,7 +71,6 @@
     "Adobe InDesign"
    ]
   ],
-  "Num cartaz de oferta, o preço precisa aparecer de longe. Num catálogo, quem compra pode estar procurando só o código do produto. Escolho o tamanho das letras e o lugar de cada informação pensando em como a peça vai ser usada.",
   "design"
  ],
  [
@@ -93,7 +85,6 @@
     "Microsoft Word e PowerPoint"
    ]
   ],
-  "Quando uma campanha envolve criação e vendas, combino com a equipe quem confere a oferta, quem aprova a arte e quando a peça vai ao ar. Também preparo treinamentos e acompanho as metas com o time.",
   "tasks"
  ],
  [
@@ -116,7 +107,6 @@
     "Cadência, Whisper e FFmpeg"
    ]
   ],
-  "Uso IA para explorar ideias de roteiro, testar imagens e preparar legendas. Na edição, ouço a fala mais uma vez. Às vezes, uma pausa muda o sentido da frase e o momento em que cada palavra deve aparecer.",
   "ai"
  ],
  [
@@ -135,7 +125,6 @@
     "ChatGPT e Codex"
    ]
   ],
-  "Em algumas campanhas, o trabalho continua depois do anúncio. Já criei páginas de atendimento e ajudei equipes a preparar notícias e catálogos com menos trabalho manual.",
   "web"
  ]
 ];
@@ -190,10 +179,10 @@
    entrance.unobserve(target);
   });
  },{threshold:.65}):null;
- skills.forEach(([area,tools,text,icon])=>{
+ skills.forEach(([area,tools,icon])=>{
   const box=document.createElement('details');
   box.name='areas';
-  box.innerHTML='<summary><svg class="skill-icon" data-icon="'+icon+'" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'+icons[icon]+'</svg><span>'+area+'</span><i aria-hidden="true"></i></summary><div><p>'+text+'</p><dl class="tools">'+tools.map(([role,software])=>'<div><dt>'+role+'</dt><dd>'+software+'</dd></div>').join('')+'</dl></div>';
+  box.innerHTML='<summary><svg class="skill-icon" data-icon="'+icon+'" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'+icons[icon]+'</svg><span>'+area+'</span><i aria-hidden="true"></i></summary><div><dl class="tools">'+tools.map(([role,software])=>'<div><dt>'+role+'</dt><dd>'+software+'</dd></div>').join('')+'</dl></div>';
   const summary=box.querySelector('summary'),svg=summary.querySelector('svg');
   const replay=()=>animateIcon(svg);
   summary.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')replay()});
@@ -234,7 +223,7 @@
     const t=Math.min(1,Math.max(0,(elapsed-i*100)/1400));
     const v=target*(1-Math.pow(1-t,2.1));
     const text=t===1?final:target===30000?String(Math.floor(v/1000)):
-     target>=1000?(Math.floor(v/100)/10).toFixed(1).replace('.',','):String(Math.floor(v));
+     target===1500?(Math.floor(v/100)/10).toFixed(1).replace('.',','):String(Math.floor(v));
     if(text!==label.textContent)label.textContent=text;
    });
    if(elapsed<2050)counting=requestAnimationFrame(update);

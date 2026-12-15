@@ -9,7 +9,7 @@ const films = [
   "story": "Na oficina de Páscoa da S.A. Alimentos, no Aparecida Shopping, cada criança montou o próprio ovo. Os parceiros apresentam a oficina e logo a atenção passa para as mãos que espalham o recheio. Será que ainda cabe mais confeito?",
   "seconds": 90,
   "vertical": true,
-  "at": 46.800000000000004
+  "at": 11.55
  },
  {
   "id": 1,
@@ -21,7 +21,7 @@ const films = [
   "story": "Uma compra podia render até seis números da sorte. Para mostrar como a conta fechava, usei exemplos de notas fiscais na animação. Estavam em jogo três carros zero-quilômetro, um por região.",
   "seconds": 127,
   "vertical": false,
-  "at": 3.819816
+  "at": 5.731
  },
  {
   "id": 2,
@@ -33,7 +33,7 @@ const films = [
   "story": "Logo no começo do risoto, o chef da Nestlé Professional tira o camarão da panela. Enquanto o arroz recebe o caldo aos poucos, a gente entende por que ele fez isso. O camarão volta a tempo de terminar o prato sem passar do ponto.",
   "seconds": 103,
   "vertical": true,
-  "at": 65
+  "at": 30.322
  },
  {
   "id": 3,
@@ -45,19 +45,7 @@ const films = [
   "story": "Quem já comprava da S.A. Alimentos também precisava se cadastrar na promoção. Ao lado do carro do sorteio, a apresentadora explica como participar. Na tela, destaquei a regra da primeira compra. A nota precisava incluir produtos de pelo menos três fornecedores participantes.",
   "seconds": 61,
   "vertical": true,
-  "at": 1.83983799
- },
- {
-  "id": 4,
-  "path": "filmes/v04",
-  "kind": "Campanha",
-  "seg": "Alimentos e bebidas",
-  "brand": "S.A. Alimentos",
-  "title": "E se esse carro fosse seu?",
-  "story": "Na segunda abertura de Cliente Premiado, a apresentadora desce do carro. Por um instante, quem assiste pode imaginar o prêmio na própria garagem. A partir daí, ela explica o cadastro para quem compra com CNPJ.",
-  "seconds": 64,
-  "vertical": true,
-  "at": 8.346
+  "at": 7.76
  },
  {
   "id": 5,
@@ -66,10 +54,10 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "S.A. Alimentos · Rudolph",
   "title": "Quanto rende a pururuca?",
-  "story": "No estoque, a pele suína desidratada ocupa pouco espaço. Vale ver o tamanho que ela ganha na fritadeira a ar. O chef apresenta três modos de preparo e, no fim, parte uma peça ao meio para mostrar como ficou por dentro.",
+  "story": "Na época da Copa do Mundo, a pururuca Rudolph era novidade no catálogo da S.A. Alimentos. Para incentivar as vendas a bares e restaurantes, mostrei quanto ela rende e como preparar o petisco de três maneiras. Escrevi o roteiro, filmei, editei e gerei algumas imagens com IA.",
   "seconds": 87,
   "vertical": true,
-  "at": 37.3
+  "at": 30.27
  },
  {
   "id": 6,
@@ -78,10 +66,10 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "S.A. Alimentos · Ovomaltine",
   "title": "Dia do Sorvete com Ovomaltine",
-  "story": "O sorvete ainda nem entrou no copo e a sobremesa já começou. A câmera acompanha o creme de Ovomaltine pela borda até a chegada do sorvete expresso. Dá para aprender a montagem só de olhar.",
+  "story": "Para comemorar o Dia do Sorvete, filmei de perto a montagem da sobremesa, do creme de Ovomaltine na borda do copo à última volta do sorvete expresso. Também editei o vídeo e criei a animação de abertura com IA.",
   "seconds": 25,
   "vertical": true,
-  "at": 19.52599974
+  "at": 22.006
  },
  {
   "id": 7,
@@ -93,7 +81,7 @@ const films = [
   "story": "A farinha tem a palavra. Nesta animação da JJC, as embalagens ganham voz e conversam com o padeiro sobre o que se pode fazer com cada mistura. Tem quem defenda um pão de casca crocante e quem prefira falar de brownie.",
   "seconds": 32,
   "vertical": true,
-  "at": 13.5975
+  "at": 17.656
  },
  {
   "id": 8,
@@ -105,7 +93,7 @@ const films = [
   "story": "Antes de uma mistura da JJC chegar à padaria, alguém testa a receita, outra pessoa confere a qualidade e uma equipe cuida da limpeza. No Dia do Trabalho, o filme percorre o escritório e a fábrica para apresentar esses rostos.",
   "seconds": 49,
   "vertical": true,
-  "at": 40.73836461
+  "at": 10.389
  },
  {
   "id": 9,
@@ -117,7 +105,7 @@ const films = [
   "story": "O telefone toca na recepção. Junto ao caminhão, alguém confere a carga. Na cozinha, a equipe técnica prepara uma receita. Juntei essas cenas para a homenagem da S.A. Alimentos no Dia do Trabalho.",
   "seconds": 53,
   "vertical": true,
-  "at": 22.12810614
+  "at": 6.761
  },
  {
   "id": 10,
@@ -129,7 +117,7 @@ const films = [
   "story": "Na edição, passei de uma amostra de solo na mão para a lavoura vista do alto. Entre essas duas escalas, a equipe da Tellure explica como acompanha a escolha das sementes, o manejo e a colheita a cada safra.",
   "seconds": 55,
   "vertical": false,
-  "at": 6.606599999999999,
+  "at": 39.181,
   "credit": "Edição por Alex Souza"
  },
  {
@@ -142,7 +130,7 @@ const films = [
   "story": "Béia apresenta o candidato a vice em Patos de Minas. Quando Braz Paulo toma a palavra, voltamos à infância na zona rural. Na montagem, acompanhei as lembranças do primeiro trabalho até a decisão de continuar dando aulas de História.",
   "seconds": 118,
   "vertical": false,
-  "at": 25.98596,
+  "at": 25.016,
   "credit": "Edição por Alex Souza"
  },
  {
@@ -155,7 +143,7 @@ const films = [
   "story": "A história começa no lugar de trabalho dos comerciantes. Na edição do programa eleitoral, intercalei as falas de quem atende nas lojas com imagens das ruas de Patos de Minas e a proposta de ampliação do Olho Vivo.",
   "seconds": 118,
   "vertical": false,
-  "at": 14.15916528,
+  "at": 54.521,
   "credit": "Edição por Alex Souza"
  },
  {
@@ -168,7 +156,7 @@ const films = [
   "story": "Quinze segundos para trocar de palco, mostrar a plateia e ainda dar tempo de anotar a data. Mantive na tela as informações do Parque de Exposições de Patos de Minas enquanto os cortes iam da dupla para o DJ.",
   "seconds": 15,
   "vertical": false,
-  "at": 5.9,
+  "at": 6.957,
   "credit": "Edição por Alex Souza"
  },
  {
@@ -181,7 +169,7 @@ const films = [
   "story": "A brincadeira está na palavra “planos”. A cada desejo de Ano Novo que a locução anuncia, mais um pedaço da marca da Unimed aparece na tela. No fim, a cooperativa comemora 28 anos em Patos de Minas.",
   "seconds": 30,
   "vertical": false,
-  "at": 8.518510000000001,
+  "at": 1.358,
   "credit": "Edição por Alex Souza"
  },
  {
@@ -194,7 +182,7 @@ const films = [
   "story": "Três gerações dividem o comercial da Unimed. Na edição, aproximei as cenas de mães, filhas e netas no trecho em que a locução apresenta a possibilidade de incluir familiares no plano durante a campanha.",
   "seconds": 31,
   "vertical": false,
-  "at": 8.608026,
+  "at": 19.215,
   "credit": "Edição por Alex Souza"
  },
  {
@@ -207,7 +195,7 @@ const films = [
   "story": "Do alto, dá para ver quanto espaço a feira ocupa em São Gotardo. Desci com a montagem até os corredores, onde o visitante pode comparar máquinas e sementes. O convite para a Fenacampo tinha trinta segundos de TV.",
   "seconds": 30,
   "vertical": false,
-  "at": 6.9,
+  "at": 6.353,
   "credit": "Edição por Alex Souza"
  },
  {
@@ -220,7 +208,7 @@ const films = [
   "story": "Quem queria ver Marília Mendonça precisava saber em qual noite ir. Organizei a chamada por data, com trechos dos shows de artistas como Anitta e Jorge & Mateus. Em trinta segundos, a programação e os pontos de venda dos ingressos estavam no ar.",
   "seconds": 30,
   "vertical": false,
-  "at": 15.933584510000001,
+  "at": 18.923,
   "credit": "Edição por Alex Souza"
  },
  {
@@ -233,7 +221,7 @@ const films = [
   "story": "Enquanto Izadora dança, a família ainda consegue ver o bebê que chegou quinze anos antes. Guardei a voz de quem a viu crescer no meio da música. Por alguns instantes, a festa inteira parece caber nessa lembrança.",
   "seconds": 223,
   "vertical": false,
-  "at": 48.96958726,
+  "at": 84.221,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -246,7 +234,7 @@ const films = [
   "story": "Na chegada dos romeiros, as ruas de Trindade, em Goiás, mudam de ritmo. Filmei o movimento da cidade e o trabalho dos profissionais em serviço para o institucional do 16º Comando Regional da Polícia Militar.",
   "seconds": 183,
   "vertical": true,
-  "at": 171.75291497999999,
+  "at": 8.222,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -259,7 +247,7 @@ const films = [
   "story": "O vento pega o chapéu e Izadora leva a mão até a aba. Em outro instante, ajeita os óculos. Na montagem do ensaio de quinze anos, guardei esses gestos pequenos entre as vitrines, o parque de diversões e a paisagem aberta.",
   "seconds": 134,
   "vertical": false,
-  "at": 57,
+  "at": 117.862,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -272,7 +260,7 @@ const films = [
   "story": "Diante de duas espigas, fica mais fácil acompanhar uma comparação entre cultivos. Em março de 2022, acompanhei cooperados, técnicos e estudantes nas áreas de demonstração e filmei de perto os testes com silagem e cereais.",
   "seconds": 315,
   "vertical": false,
-  "at": 100.67657600000001,
+  "at": 145.276,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -285,7 +273,7 @@ const films = [
   "story": "Para uma família que está escolhendo a escola dos filhos, vale a pena entrar numa aula. Acompanhei a rotina do Colégio Nossa Senhora das Graças até a quadra e o laboratório. Pelo caminho, a equipe fala da formação acadêmica, socioemocional e cristã.",
   "seconds": 304,
   "vertical": false,
-  "at": 36.48444804,
+  "at": 140.364,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -298,7 +286,7 @@ const films = [
   "story": "Quando começa a cobertura, ainda é dia. Passei com a câmera pela churrasqueira, pelo balcão e pelas rodas de amigos. Mais tarde, a luz já vinha do palco e a festa tinha se mudado para a pista.",
   "seconds": 82,
   "vertical": true,
-  "at": 26.22933344,
+  "at": 24.221,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -311,7 +299,7 @@ const films = [
   "story": "Quem esteve no Recanto em 2018 e 2019 pode se procurar nas primeiras cenas. Abri a chamada com os encontros anteriores e dei a tela inteira às palavras que anunciavam a terceira edição da festa em Patrocínio.",
   "seconds": 30,
   "vertical": true,
-  "at": 6.562556,
+  "at": 6.314,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -324,7 +312,7 @@ const films = [
   "story": "No começo, estamos do lado de fora do Recanto. Na montagem do Champions Beer, fui encurtando a distância entre os amigos na entrada e os músicos no palco. Para o último corte, virei a atenção de volta para a pista.",
   "seconds": 101,
   "vertical": false,
-  "at": 42.57453185999999,
+  "at": 55.246,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -337,7 +325,7 @@ const films = [
   "story": "Passei pelas prateleiras seguindo as mudanças de cor da bebida, das garrafas menores às maiores. A visita termina onde o pessoal ficou para conversar, perto do churrasco.",
   "seconds": 28,
   "vertical": true,
-  "at": 17.660999789999998,
+  "at": 17.627,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -350,7 +338,7 @@ const films = [
   "story": "Repare no caminho que a bebida faz pela parede da taça. Dei tempo para acompanhar esse movimento enquanto a locução fala da transparência da cachaça e dos aromas que a madeira deixa nela.",
   "seconds": 43,
   "vertical": true,
-  "at": 0.9,
+  "at": 1.915,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -363,7 +351,7 @@ const films = [
   "story": "A luz natural atravessa a cachaça e deixa o rótulo vermelho em primeiro plano. A locução descreve o sabor da Onda Clara envelhecida em carvalho francês. No fim, a câmera se aproxima da garrafa deitada sobre o barril e a gente descobre o ano da safra.",
   "seconds": 17,
   "vertical": true,
-  "at": 7.410333189999999,
+  "at": 2.214,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -376,7 +364,7 @@ const films = [
   "story": "No jardim, esperei a luz passar pelo vidro. O dourado muda de lugar enquanto a cachaça sai da garrafa e enche o copo. Mantive o rótulo da Onda Clara no quadro durante o movimento.",
   "seconds": 12,
   "vertical": true,
-  "at": 2.63266674,
+  "at": 3.548,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -389,7 +377,7 @@ const films = [
   "story": "Dos barris para a prateleira, as garrafas vão mudando de tamanho e de cenário. Reservei a última tela para reunir a coleção. Ali dá para comparar as miniaturas com as opções para presente.",
   "seconds": 31,
   "vertical": true,
-  "at": 17.154666480000003,
+  "at": 29.479,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -402,7 +390,7 @@ const films = [
   "story": "Em Minas, a gente leva um agrado na mala. No filme da Coopatos, é um pote de doce de leite. Filmei as ruas de Patos de Minas e a fábrica da cooperativa que 76 produtores fundaram em 1957. A cena que mais diz de onde eu venho dura só um instante. É a colher entrando no pote.",
   "seconds": 167,
   "vertical": false,
-  "at": 138.88708139,
+  "at": 91.229,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -415,7 +403,7 @@ const films = [
   "story": "A família abre o filme falando com Marcella. Entre a dança e o bolo, deixei a mensagem seguir no tempo de quem a gravou. Quando as amigas entram para a coreografia, a música assume o comando da montagem.",
   "seconds": 235,
   "vertical": false,
-  "at": 75.211136,
+  "at": 69.341,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -428,7 +416,7 @@ const films = [
   "story": "Na mesma sala estavam quem fabrica os equipamentos e quem os leva às revendas. Gravei as demonstrações e ouvi os dois lados. A Intelbras apresentou as novidades da divisão de energia e a Excelência explicou o que elas significavam para quem vende.",
   "seconds": 115,
   "vertical": true,
-  "at": 37.818,
+  "at": 5.158,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -441,7 +429,7 @@ const films = [
   "story": "O tema do encontro já aparece na fachada da Excelência. Entrei com a câmera e acompanhei a apresentação da Intelbras e da Exsolar. Entre uma demonstração e outra, o vídeo vertical registra a conversa da equipe com os visitantes.",
   "seconds": 38,
   "vertical": true,
-  "at": 11,
+  "at": 20.703,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -454,7 +442,7 @@ const films = [
   "story": "O que muda no atendimento quando a equipe põe um princípio da empresa em prática? Filmei o treinamento da Excelência, com os colegas em pequenos grupos discutindo como aplicar os dez mandamentos no trabalho.",
   "seconds": 55,
   "vertical": true,
-  "at": 17.632,
+  "at": 16.261,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -467,7 +455,7 @@ const films = [
   "story": "O agradecimento que costuma vir no fim abre o filme. Depois da fala da organizadora, voltei à chegada dos convidados, ao preparo do churrasco e à música na pista. O encerramento ficou para as empresas que apoiaram a festa.",
   "seconds": 104,
   "vertical": false,
-  "at": 86.04629338999999,
+  "at": 13.304,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -480,7 +468,7 @@ const films = [
   "story": "Uma menina sente falta das luzes de Natal nas ruas de Patos de Minas. Enquanto ela imagina a cidade acesa, os enfeites na mesa se misturam às lembranças de uma ceia. A chamada do Renascer Natalino deixa a continuação para o sábado seguinte.",
   "seconds": 60,
   "vertical": false,
-  "at": 13.205859259999999,
+  "at": 2.704,
   "credit": "Captação e edição por Alex Souza"
  },
  {
@@ -493,7 +481,7 @@ const films = [
   "story": "Em 2004, distribuidores de insumos agrícolas de Minas se uniram para representar o setor. Intercalei as imagens de arquivo dos encontros com o depoimento da primeira mulher a presidir a associação. Ela fala do que ocupar esse lugar pode significar para outras mulheres do agro.",
   "seconds": 375,
   "vertical": false,
-  "at": 44.96492004,
+  "at": 329.118,
   "credit": "Edição por Alex Souza"
  },
  {
@@ -506,7 +494,7 @@ const films = [
   "story": "O mesmo passo reaparece em grupos diferentes a cada volta do refrão. Segui a batida do jingle para cortar entre os rostos, as bandeiras e a praça no videoclipe da campanha municipal de Patos de Minas.",
   "seconds": 64,
   "vertical": false,
-  "at": 39.947240459999996,
+  "at": 51.253,
   "credit": "Edição por Alex Souza"
  },
  {
@@ -519,7 +507,7 @@ const films = [
   "story": "A locução fala de pneus, alinhamento e suspensão. A montagem acompanha o caminho de quem entrega o carro para uma revisão até o lugar onde vai esperar pelo serviço. O comercial termina na sala de espera.",
   "seconds": 33,
   "vertical": false,
-  "at": 16.57856214,
+  "at": 12.351,
   "credit": "Edição por Alex Souza"
  },
  {
@@ -532,7 +520,7 @@ const films = [
   "story": "Entre um modelo e outro, abri espaço para ler o preço do tênis de caminhada. O comercial anunciava descontos de até 70% no feirão e terminava com o endereço da loja em Patos de Minas.",
   "seconds": 16,
   "vertical": false,
-  "at": 15.783768,
+  "at": 4.74,
   "credit": "Edição por Alex Souza"
  },
  {
@@ -545,7 +533,7 @@ const films = [
   "story": "De 15 a 22 de maio, a 49ª Expo Barbacena recebeu Jorge & Mateus, Matheus & Kauan e o show Cabaré, entre outras atrações. Na chamada de quinze segundos, cada nome entra junto com a data de subir ao palco.",
   "seconds": 15,
   "vertical": false,
-  "at": 6.2782721399999994
+  "at": 6.904
  },
  {
   "id": 43,
@@ -553,11 +541,11 @@ const films = [
   "kind": "Cobertura",
   "seg": "Alimentos e bebidas",
   "brand": "S.A. Alimentos · Leve Supermercado",
-  "title": "Nutella Day em clima de festa junina",
-  "story": "A mesa que os clientes do Leve Supermercado encontraram à tarde começou a tomar forma na cozinha. Ali, o chef convidado e a equipe da loja experimentaram maneiras de incluir Nutella nas receitas juninas.",
+  "title": "Mesa Junina com Nutella no Leve Supermercado",
+  "story": "Filmei o representante da Nutella apresentando as receitas juninas que os clientes podiam provar no Leve Supermercado. A ideia era convidar o público a passar pela loja, escolher seu doce favorito e levar os ingredientes para casa. A ação foi uma parceria entre a Nutella, o Leve e a S.A. Alimentos.",
   "seconds": 64,
   "vertical": true,
-  "at": 52.587201060000005
+  "at": 8.23
  },
  {
   "id": 46,
@@ -569,7 +557,7 @@ const films = [
   "story": "No alto da escada, uma bandeja dá as boas-vindas. Em trinta segundos de Stories, acompanhamos a visita à mesa de demonstração até chegar à vitrine de gelatos. Com a câmera de frente para os sabores, fica a dúvida de quem está do outro lado do balcão. Qual escolher?",
   "seconds": 30,
   "vertical": true,
-  "at": 24.627333059999998
+  "at": 28.882
  },
  {
   "id": 47,
@@ -578,10 +566,10 @@ const films = [
   "seg": "Contabilidade e construção",
   "brand": "Vida Regularização de Obras",
   "title": "O INSS da obra começa na contratação",
-  "story": "A casa ainda está no papel quando aparece a primeira dúvida sobre a contratação da mão de obra. No vídeo da Vida, a apresentadora explica o que a equipe confere nos contratos e nas declarações à Receita antes de avaliar se há possibilidade de reduzir o INSS da obra.",
+  "story": "O que a contratação da equipe tem a ver com o INSS da obra? Essa dúvida de quem vai construir foi o ponto de partida para o primeiro vídeo da Vida Regularização de Obras. Crio todo o conteúdo da marca com o objetivo de atrair novos clientes.",
   "seconds": 46,
   "vertical": true,
-  "at": 23
+  "at": 13.462
  },
  {
   "id": 49,
@@ -593,6 +581,6 @@ const films = [
   "story": "O mesmo ovo decorado pode ir sozinho para a vitrine ou fazer parte de um kit. Percorri as mesas que a S.A. Alimentos montou com seus parceiros para mostrar ao lojista como combinar os chocolates com as embalagens no ponto de venda.",
   "seconds": 103,
   "vertical": true,
-  "at": 32.97160544
+  "at": 13.23
  }
 ];
