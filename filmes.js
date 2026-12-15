@@ -6,7 +6,7 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "S.A. Alimentos · Aparecida Shopping",
   "title": "O recheio é por conta das crianças",
-  "story": "Na oficina de Páscoa da S.A. Alimentos, no Aparecida Shopping, cada criança montou o próprio ovo. Os parceiros apresentam a oficina e logo a atenção passa para as mãos que espalham o recheio. Será que ainda cabe mais confeito?",
+  "story": "No Aparecida Shopping, cada criança pôde rechear o próprio ovo de Páscoa. Ajudei a montar a oficina que a S.A. Alimentos realizou em parceria com a Barion e a VaBene. Também fiz toda a captação e a edição do vídeo, das primeiras colheradas de recheio aos abraços no coelho.",
   "seconds": 90,
   "vertical": true,
   "at": 11.55
@@ -18,7 +18,7 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "S.A. Alimentos",
   "title": "Cliente Premiado em três regiões",
-  "story": "Uma compra podia render até seis números da sorte. Para mostrar como a conta fechava, usei exemplos de notas fiscais na animação. Estavam em jogo três carros zero-quilômetro, um por região.",
+  "story": "No Cliente Premiado, a S.A. Alimentos sorteou três carros, um por região. Usei exemplos de notas fiscais para mostrar, passo a passo, como uma compra podia render até seis números da sorte. Produzi o vídeo inteiro sem usar IA. Criei as artes estáticas, animei cada cena e editei o áudio no After Effects.",
   "seconds": 127,
   "vertical": false,
   "at": 5.731
@@ -30,7 +30,7 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "S.A. Alimentos · Nestlé Professional",
   "title": "O camarão espera o arroz",
-  "story": "Logo no começo do risoto, o chef da Nestlé Professional tira o camarão da panela. Enquanto o arroz recebe o caldo aos poucos, a gente entende por que ele fez isso. O camarão volta a tempo de terminar o prato sem passar do ponto.",
+  "story": "Como usar o tempero MAGGI Fondor em um risoto de camarão? Filmei o chef Vitor Matosinhos desde o preparo dos camarões até a finalização do prato. Nessa parceria entre a S.A. Alimentos e a Nestlé Professional, cuidei de toda a produção do vídeo, inclusive da edição e das legendas.",
   "seconds": 103,
   "vertical": true,
   "at": 30.322
@@ -42,7 +42,7 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "S.A. Alimentos",
   "title": "Cliente Premiado na concessionária",
-  "story": "Quem já comprava da S.A. Alimentos também precisava se cadastrar na promoção. Ao lado do carro do sorteio, a apresentadora explica como participar. Na tela, destaquei a regra da primeira compra. A nota precisava incluir produtos de pelo menos três fornecedores participantes.",
+  "story": "Ajudei a desenvolver a campanha Cliente Premiado da S.A. Alimentos. Para explicar como participar do sorteio, combinei a fala da apresentadora na concessionária com animações que destacam as regras na tela. Gravei parte das imagens de apoio, editei o vídeo inteiro e criei todas as animações no After Effects, sem usar IA.",
   "seconds": 61,
   "vertical": true,
   "at": 7.76
@@ -78,7 +78,7 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "JJC Alimentos",
   "title": "A turma da JJC na padaria",
-  "story": "A farinha tem a palavra. Nesta animação da JJC, as embalagens ganham voz e conversam com o padeiro sobre o que se pode fazer com cada mistura. Tem quem defenda um pão de casca crocante e quem prefira falar de brownie.",
+  "story": "E se as embalagens da JJC conversassem com o padeiro? Inspirado em uma trend das redes sociais, criei o conceito e escrevi o roteiro dessa conversa. Gerei as imagens dos personagens com o visual dos filmes de animação 3D da Pixar e usei ferramentas de IA para dar movimento à turma.",
   "seconds": 32,
   "vertical": true,
   "at": 17.656
@@ -90,7 +90,7 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "JJC Alimentos",
   "title": "Quem põe a receita de pé",
-  "story": "Antes de uma mistura da JJC chegar à padaria, alguém testa a receita, outra pessoa confere a qualidade e uma equipe cuida da limpeza. No Dia do Trabalho, o filme percorre o escritório e a fábrica para apresentar esses rostos.",
+  "story": "A homenagem de Dia do Trabalho também chegou à JJC Alimentos, do mesmo grupo da S.A. Alimentos. Do escritório à fábrica, mostrei a rotina de quem testa as receitas, confere a qualidade das misturas e cuida da limpeza antes que os produtos sigam para as padarias.",
   "seconds": 49,
   "vertical": true,
   "at": 10.389
@@ -102,7 +102,7 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "S.A. Alimentos",
   "title": "Quantas mãos passam por um pedido?",
-  "story": "O telefone toca na recepção. Junto ao caminhão, alguém confere a carga. Na cozinha, a equipe técnica prepara uma receita. Juntei essas cenas para a homenagem da S.A. Alimentos no Dia do Trabalho.",
+  "story": "Do atendimento ao telefone à conferência da carga no caminhão, cada pedido passa pelas mãos de várias pessoas. No Dia do Trabalho, reuni cenas da rotina dos diferentes setores da S.A. Alimentos para homenagear quem faz parte de cada etapa.",
   "seconds": 53,
   "vertical": true,
   "at": 6.761
@@ -554,7 +554,7 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "S.A. Alimentos · PreGel",
   "title": "Open House da PreGel",
-  "story": "No alto da escada, uma bandeja dá as boas-vindas. Em trinta segundos de Stories, acompanhamos a visita à mesa de demonstração até chegar à vitrine de gelatos. Com a câmera de frente para os sabores, fica a dúvida de quem está do outro lado do balcão. Qual escolher?",
+  "story": "Da recepção dos convidados à vitrine de gelatos, reuni em 30 segundos os bastidores do Open House que a PreGel e a S.A. Alimentos realizaram no Centro Técnico da S.A. Esta é a primeira parte da cobertura que fiz para os Stories.",
   "seconds": 30,
   "vertical": true,
   "at": 28.882
@@ -578,7 +578,7 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "S.A. Alimentos",
   "title": "As mesas do Show de Páscoa",
-  "story": "O mesmo ovo decorado pode ir sozinho para a vitrine ou fazer parte de um kit. Percorri as mesas que a S.A. Alimentos montou com seus parceiros para mostrar ao lojista como combinar os chocolates com as embalagens no ponto de venda.",
+  "story": "Filmei as mesas de Páscoa que a S.A. Alimentos montou em parceria com os supermercados Leve e Pietrobon. Na edição, intercalei cenas das mesas completas com detalhes dos ovos e dos doces para convidar os clientes a conhecer de perto o que cada loja preparou.",
   "seconds": 103,
   "vertical": true,
   "at": 13.23
