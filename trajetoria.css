@@ -5,16 +5,23 @@
 #trajetoria dl{position:relative;margin:0;display:grid;grid-template-columns:repeat(var(--col),minmax(0,1fr));border-block:1px solid #ffffff35;padding:clamp(26px,3vw,52px) 0}
 #trajetoria dl>div{display:flex;flex-direction:column-reverse;justify-content:end;padding-inline:clamp(10px,2vw,35px) 0;border-left:1px solid #ffffff29}
 #trajetoria dl>div:first-child{padding-left:0;border-left:none}
-#trajetoria dd{margin:0 0 .19em -.045em;font:700 clamp(41px,5.15vw,88px)/1.1 Space,Manrope,Arial,sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#trajetoria dd{margin:0 0 .19em -.045em;font:700 clamp(40px,4.35vw,74px)/1.1 Space,Manrope,Arial,sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap}
 #trajetoria .metric-face{display:inline-block}
 #trajetoria .metric-plus{display:inline-block;color:var(--acid);font-weight:500;margin-right:.055em}
 .metric-spoken{clip-path:inset(50%);position:absolute;overflow:hidden;height:1px;width:1px}
 #trajetoria dt{display:flex;gap:.55em;align-items:center;font:500 clamp(14px,1.22vw,20px)/1.4 Manrope,Arial,sans-serif;letter-spacing:-.02em;color:#e1e1e4}
 #trajetoria+#projetos{padding-top:clamp(60px,6vw,110px)}
-@media(max-width:850px){
- #trajetoria dl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
- #trajetoria dl>div{padding-left:4vw}
- #trajetoria dl>div:nth-child(odd){padding-left:0;border-left:none}
+@media(max-width:1000px){
+ #trajetoria dl{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:24px}
+ #trajetoria dl>div:first-child{grid-column:1/-1;flex-direction:row-reverse;align-items:center;justify-content:center;gap:14px;border-bottom:1px solid #ffffff29;padding-bottom:22px}
+ #trajetoria dl>div:first-child dd{margin:0;font-size:clamp(44px,7vw,62px)}
+ #trajetoria dl>div:first-child dt{font-size:clamp(15px,3.9vw,19px)}
+ #trajetoria dl>div:nth-child(2){padding-left:0;border-left:none}
+}
+@media(max-width:760px){
+ #trajetoria dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #trajetoria dl>div:nth-child(odd):not(:first-child){padding-left:4vw}
+ #trajetoria dl>div:nth-child(4){padding-left:0;border-left:none}
  #trajetoria dd{font-size:clamp(35px,10vw,72px)}
  #trajetoria dt{font-size:clamp(12px,3.48vw,17px);gap:.4em}
  #trajetoria .label{font-size:11px;letter-spacing:.105em}
