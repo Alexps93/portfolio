@@ -37,8 +37,16 @@ for(let d of [dialog,full]){
  d.ontouchend=e=>{let delta=startX-e.changedTouches[0].clientX;if(Math.abs(delta)>60&&Math.abs(startY-e.changedTouches[0].clientY)<48)paint(frame+Math.sign(delta))};
 }
 const ribbon=[[0,1],[4,0],[6,1],[10,2],[1,2],[0,0],[4,2],[6,0],[10,1],[0,2],[1,3],[6,2]];
+const miniWidths={12:560,15:560,18:560,89:560,95:560,114:460,115:460,163:560,188:560,191:560,226:560,231:560};
+function previewImage(id,sizes,lazy=false){
+ const src=image(id,true);
+ const responsive=miniWidths[id]?' sizes="'+sizes+'" srcset="assets/mini/'+id+'.webp 280w, '+src+' '+miniWidths[id]+'w"':'';
+ return '<img alt=""'+(lazy?' loading="lazy"':'')+responsive+' src="'+src+'">';
+}
 for(let copy=0;copy<2;copy++)for(let [i,j] of ribbon){
- let d=projects[i],b=button(d[0]+' — '+d[7][j],'<img alt="" src="'+image(d[6][j],true)+'">',()=>show(i,j));
+ const d=projects[i],id=d[6][j];
+ const sizes='(max-width: 893px) 125px, (min-width: 1786px) 250px, 14vw';
+ const b=button(d[0]+' — '+d[7][j],previewImage(id,sizes),()=>show(i,j));
  if(copy){b.tabIndex=-1;b.setAttribute('aria-hidden','true')}
  $('.rail').append(b)
 }
@@ -58,7 +66,7 @@ const cases=[
 function card(i,subtitle='',size=''){
  const [name,sub,type,,,,imgs,,tone]=projects[i],web=type==='Sites';
  const group=web||size||imgs.length===1?[imgs[0]]:[imgs[1],imgs[2],imgs[0]];
- const art=group.map(id=>'<img loading="lazy" src="'+image(id,true)+'" alt="">').join('');
+ const art=group.map(id=>previewImage(id,'auto, (max-width: 760px) 35vw, 17vw',true)).join('');
  const b=button(name+' — '+(subtitle||sub),'<span class="art">'+art+'</span><span class="info"><b>'+name+'</b><small>'+(subtitle||sub)+'</small><i>'+arrow+'</i></span>',()=>show(i));
  b.className='card '+(web?'web ':'')+size;b.style.setProperty('--tone',tone);
  return b;
@@ -206,7 +214,5 @@ cinema.onkeydown=e=>{
  if(e.key==='ArrowRight')step(1);
 };
 listFilms();
-for(const [selector,id] of [['#firstFilm',31],['#essayFilm',21]]){
- $(selector).onclick=()=>watch(id,order.map(key=>byId.get(key)));
-}
+$('#firstFilm').onclick=()=>watch(31,order.map(key=>byId.get(key)));
 

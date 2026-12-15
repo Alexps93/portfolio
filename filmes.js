@@ -399,7 +399,7 @@ const films = [
   "seg": "Alimentos e bebidas",
   "brand": "Coopatos",
   "title": "O doce de leite de Patos de Minas",
-  "story": "Em Minas, a gente leva um agrado na mala. No filme da Coopatos, é um pote de doce de leite. Para contar a história da cooperativa, fundada em 1957 por 76 produtores, filmei a fábrica e as ruas de Patos de Minas. Quando a colher entra no pote, cada um pode voltar à cozinha de que sente saudade.",
+  "story": "Em Minas, a gente leva um agrado na mala. No filme da Coopatos, é um pote de doce de leite. Filmei as ruas de Patos de Minas e a fábrica da cooperativa que 76 produtores fundaram em 1957. A cena que mais diz de onde eu venho dura só um instante. É a colher entrando no pote.",
   "seconds": 167,
   "vertical": false,
   "at": 138.88708139,
