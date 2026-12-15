@@ -1,9 +1,66 @@
 const $=s=>document.querySelector(s), all=s=>document.querySelectorAll(s);
 const arrow='<svg aria-hidden="true"><use href="#arr"/></svg>',image=(id,small=false)=>'assets/'+(small?'p':'')+id+'.webp';
 const dialog=$('#case'),full=$('#full');
+// A galeria só pede as capas quando se aproxima da tela. Dentro dela,
+// o navegador continua escolhendo a resolução e o próximo lote horizontal.
+const coverLoader='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting)continue;
+  coverLoader.unobserve(target);
+  for(const img of target.querySelectorAll('img[data-src]')){
+   if(img.dataset.srcset)img.srcset=img.dataset.srcset;
+   img.src=img.dataset.src;
+   img.removeAttribute('data-srcset');
+   img.removeAttribute('data-src');
+  }
+ }
+},{rootMargin:'320px 0px'}):null;
+const coverSrc=coverLoader?'data-src':'src';
+// Cada item entra uma vez, com um intervalo curto entre os vizinhos visíveis.
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const reveals='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ const groups=new Map();
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting)continue;
+  reveals.unobserve(target);
+  if(reduceMotion.matches||target.matches(':focus-within')){
+   target.classList.remove('waiting');
+   continue;
+  }
+  const parent=target.parentElement;
+  const step=groups.get(parent)||0;
+  groups.set(parent,step+1);
+  target.style.setProperty('--delay',Math.min(step,4)*45+'ms');
+  target.classList.replace('waiting','arrive');
+ }
+}):null;
+function prepareEntry(nodes){
+ if(!reveals||reduceMotion.matches)return;
+ for(const item of nodes){
+  item.classList.add('waiting');
+  reveals.observe(item);
+ }
+}
+// Focar um link durante a entrada mostra o conteúdo imediatamente.
+function finishEntry(item){
+ reveals?.unobserve(item);
+ item.classList.remove('waiting','arrive');
+ item.style.removeProperty('--delay');
+}
+document.addEventListener('focusin',e=>{
+ const item=e.target.closest('.waiting,.arrive');
+ if(item)finishEntry(item);
+});
+document.addEventListener('animationend',e=>{
+ if(!e.pseudoElement&&e.target.classList.contains('arrive'))finishEntry(e.target);
+});
+reduceMotion.addEventListener('change',()=>{
+ reveals?.disconnect();
+ all('.waiting,.arrive').forEach(finishEntry);
+});
 let index=0,frame=0,startX,startY;
 function button(label,html,fn){
- const b=document.createElement('button');b.setAttribute('aria-label',label);b.innerHTML=html;b.onclick=fn;return b;
+ const b=document.createElement('button');if(label)b.setAttribute('aria-label',label);b.innerHTML=html;b.onclick=fn;return b;
 }
 function paint(n){
  const [brand,,,,,,imgs,alts]=projects[index];
@@ -13,7 +70,7 @@ function paint(n){
   img.src=image(imgs[frame]);img.alt=brand+' — '+alts[frame];
  }
  $('#case .controls').hidden=imgs.length===1;$('#thumbs').hidden=imgs.length===1;$('#full .prev').hidden=$('#full .next').hidden=imgs.length===1;
- $('#desc').textContent=alts[frame];$('#num').textContent=(frame+1)+' / '+imgs.length;
+ $('#desc').textContent=alts[frame]+'. Imagem ';$('#num').textContent=(frame+1)+' de '+imgs.length;
  all('#thumbs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===frame));
 }
 function show(i,n=0){
@@ -21,7 +78,10 @@ function show(i,n=0){
  $('#area').textContent=category;$('#cliente').textContent=brand;
  $('#case .story h3').textContent=title;$('#case .story p').textContent=desc;$('#case .story p+p').textContent=more;
  $('#visit').hidden=!url;if(url)$('#visit').href=url;else $('#visit').removeAttribute('href');
- $('#thumbs').replaceChildren(...imgs.map((id,j)=>button(alts[j],'<img src="'+image(id,true)+'" alt="">',()=>paint(j))));
+ $('#thumbs').replaceChildren(...imgs.map((id,j)=>{
+  const thumb=miniWidths[id]?'assets/mini/'+id+'.webp':image(id,true);
+  return button(alts[j],'<img fetchpriority="low" src="'+thumb+'" alt="">',()=>paint(j));
+ }));
  $('#case .story p+p').hidden=!more;
  buildLinks(i);
  paint(n);if(!dialog.open)dialog.showModal();
@@ -37,10 +97,10 @@ for(let d of [dialog,full]){
  d.ontouchend=e=>{let delta=startX-e.changedTouches[0].clientX;if(Math.abs(delta)>60&&Math.abs(startY-e.changedTouches[0].clientY)<48)paint(frame+Math.sign(delta))};
 }
 const miniWidths={12:560,'exc-goiania':560,112:560,'sa-ovo':560,'vida-servicos':560};
-function previewImage(id,sizes,lazy=false){
+function previewImage(id,sizes){
  const src=image(id,true);
- const responsive=miniWidths[id]?' sizes="'+sizes+'" srcset="assets/mini/'+id+'.webp 280w, '+src+' '+miniWidths[id]+'w"':'';
- return '<img alt=""'+(lazy?' loading="lazy"':'')+responsive+' src="'+src+'">';
+ const responsive=miniWidths[id]?' sizes="'+sizes+'" '+coverSrc+'set="assets/mini/'+id+'.webp 280w, '+src+' '+miniWidths[id]+'w"':'';
+ return '<img alt="" loading="lazy" decoding="async"'+responsive+' '+coverSrc+'="'+src+'">';
 }
 // Os números de projeto mantêm a associação com as galerias originais.
 const cases=[
@@ -53,8 +113,8 @@ const cases=[
 function card(i,feature=null,compact=false){
  const [name,sub,,,,,imgs,,tone]=projects[i];
  const cover=feature?.cover??0,id=imgs[cover];
- const sizes=feature?'(max-width: 900px) 214px, (max-width: 1680px) 23vw, 390px':compact?'(max-width: 580px) 44vw, 90px':'(max-width: 760px) 80vw, 30vw';
- const art=previewImage(id,sizes,true);
+ const sizes=feature?'(max-width: 760px) 214px, '+(feature.ratio===1?'min(19vw, 320px)':'min(15vw, 260px)'):compact?'(max-width: 580px) 44vw, 90px':'(max-width: 760px) 80vw, 30vw';
+ const art=previewImage(id,sizes);
  const caption='<b>'+name+'</b>'+(feature?'':'<small>'+sub+'</small>')+'<i>'+arrow+'</i>';
  const b=button(name+' — '+(feature?.sub||sub),'<span class="art">'+art+'</span><span class="info">'+caption+'</span>',()=>show(i,feature?.start??cover));
  b.className='card '+(feature?'feature':compact?'compact':'web');
@@ -67,9 +127,10 @@ const grid=$('#grid'),projectNav=$('#projectNav');
 const [backProject,forwardProject]=projectNav.children;
 function projectControls(){
  const remaining=grid.scrollWidth-grid.clientWidth;
- projectNav.hidden=remaining<=1;
- backProject.disabled=grid.scrollLeft<=1;
- forwardProject.disabled=grid.scrollLeft>=remaining-1;
+ const hidden=remaining<=1,atStart=grid.scrollLeft<=1,atEnd=grid.scrollLeft>=remaining-1;
+ if(projectNav.hidden!==hidden)projectNav.hidden=hidden;
+ if(backProject.disabled!==atStart)backProject.disabled=atStart;
+ if(forwardProject.disabled!==atEnd)forwardProject.disabled=atEnd;
 }
 function scrollProjects(direction){
  const left=grid.getBoundingClientRect().left;
@@ -103,7 +164,10 @@ function caseGrid(type){
  all('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===type));
  const cards=type==='Sites'?[1,2,3].map(i=>card(i)):
   cases.filter(c=>type==='Todos'||projects[c.id][2]===type).map(c=>card(c.id,c));
+ for(const old of grid.children)reveals?.unobserve(old);
  grid.replaceChildren(...cards);
+ prepareEntry(cards);
+ coverLoader?.observe(grid);
  grid.scrollTo({left:0,behavior:'instant'});
  projectControls();
 }
@@ -111,6 +175,7 @@ for(const cat of ['Todos','Campanhas','Sites'])$('#filters').append(button(cat,c
 caseGrid('Todos');
 for(const [id,ids] of [['agency',[11,12,13,14,7,15,16,17,18,19,20,21]],['freelance',[22,23,24,25]]]){
  for(const i of ids)$('#'+id).append(card(i,null,true));
+ coverLoader?.observe($('#'+id));
 }
 // Preserva os links diretos para as galerias de projetos.
 function revealGalleries(){
@@ -125,9 +190,7 @@ window.addEventListener('hashchange',()=>{
 });
 if(location.hash==='#galerias')revealGalleries();
 const outcomes={
- 3:'Participei da criação de dois sites e três aplicativos internos da S.A. Alimentos.',
- 4:'As campanhas ajudaram a equipe comercial a receber novos contatos e a marca a ganhar seguidores.',
- 10:'O laboratório adotou a nova marca nos materiais institucionais. Também trabalhei com a equipe comercial e participei da implantação da ISO 9001.'
+ 4:'As campanhas ajudaram a equipe comercial a receber novos contatos e a marca a ganhar seguidores.'
 };
 function buildLinks(i){
  const outcome=$('#outcome');
@@ -173,9 +236,10 @@ function focusMedia(){
  m.focus({preventScroll:true});m.scrollIntoView({block:'start',behavior:'instant'});
 }
 function tile(f,group){
- const poster='<span class="still"><img loading="lazy" decoding="async" width="512" height="288" src="'+posterPath(f)+'" alt=""><span class="play">▶</span><time>'+duration(f)+'</time></span>';
+ const src=group===chronological?coverSrc:'src';
+ const poster='<span class="still"><img loading="lazy" decoding="async" width="512" height="288" '+src+'="'+posterPath(f)+'" alt=""><span class="play" aria-hidden="true">▶</span><time>'+duration(f)+'</time></span>';
  const title='<span class="eyebrow">'+f.brand+'</span><b>'+f.title+'</b><small>'+f.kind+' · '+f.seg+'</small>';
- const b=button('Assistir a '+f.title+' — '+f.brand,poster+title,()=>watch(f.id,group));
+ const b=button(null,'<span class="visually-hidden">Assistir ao vídeo </span>'+poster+title,()=>watch(f.id,group));
  b.className='reel';b.dataset.id=f.id;
  return b;
 }
@@ -188,9 +252,10 @@ function visibleFilms(){
 }
 function updateFilmNav(){
  const n=chronological.length,limit=reels.scrollWidth-reels.clientWidth;
- arrows.hidden=limit<=1||!n;
- prevFilms.disabled=reels.scrollLeft<=1;
- nextFilms.disabled=reels.scrollLeft>=limit-1;
+ if(arrows.hidden!==(limit<=1||!n))arrows.hidden=limit<=1||!n;
+ const atStart=reels.scrollLeft<=1,atEnd=reels.scrollLeft>=limit-1;
+ if(prevFilms.disabled!==atStart)prevFilms.disabled=atStart;
+ if(nextFilms.disabled!==atEnd)nextFilms.disabled=atEnd;
  let text=n===1?'1 vídeo':n+' vídeos';
  if(!arrows.hidden){
   const {start,count}=visibleFilms();
@@ -255,5 +320,6 @@ cinema.onkeydown=e=>{
  if(e.key==='ArrowRight')step(1);
 };
 reels.replaceChildren(...chronological.map(f=>tile(f,chronological)));
+coverLoader?.observe(reels);
 updateFilmNav();
 

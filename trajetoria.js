@@ -129,7 +129,7 @@
  ]
 ];
  const list=q('#skills-list');
- const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const reduce=reduceMotion;
  const icons={
   video:'<path d="M6 18h36v20a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3Z"/><g class="clapper"><path d="M6 18 4.5 11 39 4l1.5 7Z"/><path class="light" d="m11 16 3.5-7m7 5 3.5-7m7 5 3.5-7"/></g><path class="playmark solid" d="M20 24v11l10-5.5Z"/>',
   social:'<g class="horn"><path d="M14 15h-4a6 6 0 0 0-6 6v2a6 6 0 0 0 6 6h4l17 8V7Z"/><path d="M14 15v14M9 29l4 12h6l-4-11"/></g><path class="sound light" d="M36 17q4 5 0 10"/><path class="sound light" d="M41 12q7 10 0 20"/>',
@@ -175,7 +175,7 @@
  const entrance='IntersectionObserver' in window?new IntersectionObserver(entries=>{
   entries.forEach(({target,isIntersecting},i)=>{
    if(!isIntersecting)return;
-   animateIcon(target,i*125);
+   animateIcon(target,Math.min(4,i)*55+110);
    entrance.unobserve(target);
   });
  },{threshold:.65}):null;
@@ -199,6 +199,50 @@
   if(reduce.matches)list.getAnimations({subtree:true}).forEach(animation=>animation.cancel());
  });
 
+ prepareEntry(document.querySelectorAll([
+  '.metrics-heading','#projetos>.label','#videos .wrap>.label','.title h2','.selection-intro',
+  '#filters','.filmNav','#moreProjects','.archiveHead','.archive .card','#reels .reel',
+  '.bio .label','.thought','.bio p','.mission .label','#skills-title','#skills-list details',
+  '#exp-title','#experiencias .block>p','.career>div','#formacao h3','#formacao dl>div',
+  '.contactBox .label','.contactBox h2','.contactBox p','.direct','#contactForm','.base'
+ ].join(',')));
+
+ // Somente o selo e o olhar voltam a se mover ao retornar à seção.
+ const sketch=q('.bio-sketch'),about=q('#sobre'),gaze=q('.gaze');
+ if('IntersectionObserver' in window){
+  const visible=new IntersectionObserver(entries=>{
+   for(const {target,isIntersecting,intersectionRatio} of entries){
+    if(isIntersecting&&target===sketch&&intersectionRatio<.28)continue;
+    target.classList.toggle('in-view',isIntersecting);
+    if(target===sketch&&!isIntersecting)resetEye();
+   }
+  },{threshold:[0,.28]});
+  sketch.classList.add('tracked');
+  visible.observe(sketch);
+  visible.observe(q('.seal'));
+ }
+ let tracking=0;
+ function resetEye(){
+  cancelAnimationFrame(tracking);
+  tracking=0;
+  gaze.style.removeProperty('transform');
+ }
+ about.addEventListener('pointermove',event=>{
+  if(event.pointerType!=='mouse'||reduce.matches||!sketch.classList.contains('in-view')||tracking)return;
+  tracking=requestAnimationFrame(()=>{
+   tracking=0;
+   const matrix=sketch.getScreenCTM();
+   if(!matrix)return;
+   const pos=new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+   const x=pos.x-68,y=pos.y-61;
+   const angle=Math.atan2(y,x)+Math.PI/15;
+   const distance=Math.min(8,Math.hypot(x,y)/5);
+   gaze.style.transform='translate('+(Math.cos(angle)*distance-7)+'px,'+(Math.sin(angle)*distance+2)+'px)';
+  });
+ },{passive:true});
+ about.addEventListener('pointerleave',resetEye);
+ reduce.addEventListener('change',resetEye);
+
  const metrics=q('#trajetoria dl');
  const counters=[...metrics.querySelectorAll('dd')].map(dd=>{
   const label=dd.querySelector('.metric-value');
@@ -214,7 +258,6 @@
  function runNumbers(){
   settle();
   if(reduce.matches||document.hidden)return;
-  void metrics.offsetWidth;
   metrics.classList.add('counting');
   const start=performance.now();
   function update(now){
@@ -235,10 +278,9 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)settle()});
  if('IntersectionObserver' in window){
   const ob=new IntersectionObserver(entries=>entries.forEach(e=>{
-   if(e.intersectionRatio<.22)return;
-   ob.unobserve(e.target);
-   runNumbers();
-  }),{threshold:.22});
+   if(!e.isIntersecting){if(counting){settle();ob.disconnect()}return}
+   if(e.intersectionRatio>=.22&&!counting)runNumbers();
+  }),{threshold:[0,.22]});
   ob.observe(metrics);
  }
  const menu=q('#menuToggle'),nav=q('#nav');

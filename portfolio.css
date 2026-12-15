@@ -29,18 +29,15 @@ h1{font:800 min(12.4vw,208px)/.84 Manrope;letter-spacing:-.056em;margin:.15em 0 
 .cta{border-radius:100px;background:var(--acid);color:#111213;gap:28px;font-size:16px;width:max-content;padding:17px 25px;margin-top:29px;transition:.25s}
 .cta svg,.under svg{transition:.3s}.maintext .cta svg{transform:rotate(135deg)}
 .maintext .cta:hover svg{transform:translateY(3px) rotate(135deg)}
-.seal{width:clamp(108px,10vw,170px);aspect-ratio:1;position:absolute;right:5.6%;bottom:13%;display:grid;place-items:center;border-radius:100%;background:#141416ad;backdrop-filter:blur(12px)}
-.seal svg:first-child{width:100%;height:100%;animation:spin 21s linear infinite;font:600 10.5px Space;letter-spacing:.7px}.seal svg+svg{position:absolute;width:44%;height:44%;transition:.5s}.seal:hover svg+svg{transform:rotate(65deg) scale(1.2)}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}}
-.maintext>*{animation:rise .72s both}.maintext h1{animation-delay:.06s}.maintext p{animation-delay:.14s}.maintext .cta{animation-delay:.21s}
+.seal{width:clamp(108px,10vw,170px);aspect-ratio:1;position:absolute;right:5.6%;bottom:13%;display:grid;place-items:center;border-radius:100%;background:#141416bd}
+.seal svg:first-child{width:100%;height:100%;font:600 10.5px Space;letter-spacing:.7px}.seal svg+svg{position:absolute;width:44%;height:44%;transition:.5s}.seal:hover svg+svg{transform:rotate(65deg) scale(1.2)}
 h2{font-size:clamp(54px,7vw,124px);font-weight:800;letter-spacing:-.06em;line-height:1.04;margin-left:-.045em}
 .title{margin:16px 0 44px;flex-wrap:wrap;gap:24px}
 #filters{gap:6px;flex-wrap:wrap}
 #filters button{border-radius:40px;padding:11px 17px;border:1px solid #ffffff3b;font-size:14px;transition:.25s}
 #filters button:hover{border-color:var(--acid)}
 #filters button[aria-pressed=true]{background:var(--acid);color:#141416;font-weight:800}
-.card{text-align:left;min-width:0;animation:rise .5s both;align-self:start}
+.card{text-align:left;min-width:0;align-self:start}
 .art{display:flex;position:relative;aspect-ratio:1.5;overflow:hidden;isolation:isolate;align-items:center;justify-content:center;background:radial-gradient(ellipse at 56% 5%,#fff3,transparent 80%),var(--tone);border-radius:15px}
 .art img{width:100%;height:100%;object-fit:contain;position:absolute;transition:transform .45s}
 .web .art img{width:84%;height:auto;border-radius:6px;box-shadow:0 18px 28px #0004}
@@ -71,7 +68,7 @@ footer .cta{background:var(--dark);color:var(--paper)}
 .base{padding-top:22px;border-top:1px solid #18181855;margin-top:6vw;font-size:14px}
 body:has(dialog[open]){overflow:hidden}
 dialog{padding:0;border:0;border-radius:18px;background:#1d1d20;color:var(--paper);width:min(94vw,1450px);max-height:94dvh;overscroll-behavior:contain}
-dialog[open]{animation:rise .32s both}dialog::backdrop{background:#000b;backdrop-filter:blur(10px)}
+dialog::backdrop{background:#070709de}
 .bar{padding:12px 24px;position:sticky;top:0;background:#1d1d20;z-index:3;border-bottom:1px solid #ffffff21}
 .cross,.prev,.next{font-size:24px;font-family:Arial;border-radius:50%;background:#303033;width:44px;height:44px;flex:none}
 dialog button:hover{color:var(--acid)}
@@ -87,8 +84,8 @@ dialog button:hover{color:var(--acid)}
 .story h3{color:var(--acid);font-size:19px;letter-spacing:-.03em;margin:14px 0}
 .story p{font-size:16px;line-height:1.52}
 #thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px}
-#thumbs button{border:2px solid transparent;min-width:40px;display:grid;place-items:center}
-#thumbs img{height:54px;width:auto;max-width:96px;object-fit:contain}
+#thumbs button{border:2px solid transparent;display:grid;place-items:center;border-radius:5px;background:#161618;overflow:hidden}
+#thumbs img{height:54px;width:54px;object-fit:contain}
 #thumbs button[aria-pressed=true]{border-color:var(--acid)}
 #full{max-height:none;max-width:none;width:100vw;height:100dvh;background:#0d0d0e;border-radius:0}
 #full img{object-fit:contain;width:100%;height:100%;padding:9px}
@@ -114,3 +111,77 @@ h1{font-size:clamp(66px,20.5vw,132px);margin-top:.19em;line-height:.88}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
 #agency-title{line-height:1.2;text-wrap:balance}
+
+/* O conteúdo fica visível sem JS. Só os elementos observados aguardam a entrada. */
+@media (prefers-reduced-motion:no-preference){
+ :root{--ease-out:cubic-bezier(.19,.84,.27,1)}
+ @keyframes rise{from{opacity:0;translate:0 18px}}
+ @keyframes appear{from{opacity:0}}
+ @keyframes land{from{opacity:0;scale:.95}}
+ @keyframes spin{to{transform:rotate(360deg)}}
+ @keyframes unfold{from{opacity:0;translate:0 -8px;scale:1 .98}}
+ @keyframes line-in{from{scale:1 0}}
+ @keyframes name-in{from{translate:0 .12em;opacity:.6}}
+ .maintext h1{animation:name-in .7s var(--ease-out)}
+ .maintext .label,.maintext p,.maintext .cta,.maintext .jump{animation:rise .64s var(--ease-out) backwards}
+ .maintext p{animation-delay:80ms}
+ .maintext .cta,.maintext .jump{animation-delay:150ms}
+ @supports (animation-timeline:view()) and (animation-range:exit 0% exit 100%){
+  .intro{view-timeline:--intro block}
+  .hero-bg img{
+   transform-origin:65% 0;
+   animation:portrait auto linear both;
+   animation-timeline:--intro;
+   animation-range:exit 0% exit 100%;
+  }
+  @keyframes portrait{from{transform:none}to{transform:translateY(5%) scale(1.055)}}
+ }
+ .seal svg:first-child{animation:spin 25s linear infinite paused}
+ .seal.in-view svg:first-child{animation-play-state:running}
+ .intro nav a:after{transform-origin:left}
+ .jump span,.linkedin svg{transition:transform .26s var(--ease-out)}
+ .jump:is(:focus-visible,:hover) span{transform:translateY(4px)}
+ .linkedin:is(:focus-visible,:hover) svg{transform:translate(2px,-2px)}
+ .waiting:not(:focus-within){opacity:0}
+ .arrive{animation:var(--entry,rise) .6s var(--ease-out) var(--delay,0ms) backwards}
+ .card,.reel,#moreProjects{--entry:land}
+ .career>div{--entry:appear}
+ .career .arrive:before{transform-origin:top;animation:line-in .4s var(--ease-out) var(--delay) backwards}
+ .career .arrive dt,#formacao .arrive svg{animation:land .5s var(--ease-out) var(--delay) backwards}
+ .career .arrive dd{animation:rise .5s var(--ease-out) var(--delay) backwards}
+ #skills-list summary i{transition:transform .3s var(--ease-out)}
+ #skills-list details[open] summary i{transform:rotate(180deg)}
+ #skills-list details[open]>div,header nav.shown{animation:unfold .3s var(--ease-out);transform-origin:top}
+ dialog[open]{animation:land .27s var(--ease-out)}
+ dialog[open]::backdrop{animation:appear .2s ease-out}
+ #slide[src],#full img[src]{animation:appear .2s ease-out}
+ .card b,.reel b,#skills-list summary{transition:color .2s}
+ .controls button,#filmArrows button,#projectNav button,.cross,#caseLinks button{
+  transition:opacity .2s,background-color .2s,border-color .2s,color .2s,scale .2s
+ }
+ button:enabled:is(.cross,.prev,.next,.cta,#moreProjects):active,
+ :is(#filmArrows,#projectNav,#filters) button:enabled:active{scale:.94}
+ #contactForm :is(input,textarea,select){transition:background-color .22s}
+ #contactForm :is(input,textarea,select):focus{background-color:#ffffffa6}
+
+ /* O olhar encontra o traço, acompanha a curva e reage ao clique. */
+ .bio-sketch.tracked:not(.in-view){opacity:0}
+ .eyelid{transform-origin:68px 61px}
+ .gaze{transition:transform .16s ease-out}
+ .bio-sketch.in-view .eyelid{animation:open-eye .72s var(--ease-out),blink 5.8s 1.65s ease-in-out infinite}
+ .bio-sketch.in-view .gaze{animation:look .95s .32s ease-in-out backwards}
+ .bio-sketch.in-view #bio-trace use{animation:trace .85s .36s ease-in-out backwards}
+ .bio-sketch.in-view .bio-pointer{animation:point .58s .82s var(--ease-out) backwards}
+ .bio-sketch.in-view .click-rays{animation:click .42s 1.24s var(--ease-out) backwards}
+ @keyframes open-eye{from{opacity:0;transform:scaleY(.06)}65%{transform:scaleY(1.12)}}
+ @keyframes blink{0%,3.8%,100%{transform:scaleY(1)}1.9%{transform:scaleY(.07)}}
+ @keyframes look{0%{transform:translate(-12px,0)}44%{transform:translate(1px,1px)}80%{transform:translate(-4px,9px)}}
+ @keyframes trace{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}
+ @keyframes point{
+  0%{opacity:0;transform:translate(25px,14px) scale(.7)}
+  68%{opacity:1;transform:translate(-3px,-3px) scale(1.02)}
+  80%{transform:scale(.82)}
+ }
+ @keyframes click{0%{opacity:0;transform:scale(.25)}56%{opacity:1;transform:scale(1.14)}}
+}
+@media print{.waiting{opacity:1!important}*{animation:none!important}}

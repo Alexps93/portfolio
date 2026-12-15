@@ -8,7 +8,7 @@
 #trajetoria dd{margin:0 0 .19em -.045em;font:700 clamp(40px,4.35vw,74px)/1.1 Space,Manrope,Arial,sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap}
 #trajetoria .metric-face{display:inline-block}
 #trajetoria .metric-plus{display:inline-block;color:var(--acid);font-weight:500;margin-right:.055em}
-.metric-spoken{clip-path:inset(50%);position:absolute;overflow:hidden;height:1px;width:1px}
+.metric-spoken,.visually-hidden{clip-path:inset(50%);position:absolute;overflow:hidden;height:1px;width:1px}
 #trajetoria dt{display:flex;gap:.55em;align-items:center;font:500 clamp(14px,1.22vw,20px)/1.4 Manrope,Arial,sans-serif;letter-spacing:-.02em;color:#e1e1e4}
 #trajetoria+#projetos{padding-top:clamp(60px,6vw,110px)}
 @media(max-width:1000px){
@@ -28,12 +28,12 @@
 }
 @media(prefers-reduced-motion:no-preference){
  #trajetoria .counting:before{content:'';position:absolute;inset:-1px 0 auto;height:1px;transform-origin:left;background:linear-gradient(90deg,#d1ff4538,var(--acid));box-shadow:0 0 9px #d1ff4580;animation:traceCount 1.95s ease-out both}
- #trajetoria .counting>div{animation:rise .5s calc(var(--i)*100ms) both}
+ #trajetoria .counting>div{animation:rise .5s var(--ease-out) calc(var(--i)*75ms) backwards}
  #trajetoria .counting .metric-plus{animation:plusIn .63s cubic-bezier(.2,.72,.28,1.22) calc(var(--i)*100ms) both}
  #trajetoria .counting .metric-face{animation:finishCount .5s ease-out calc(1.34s + var(--i)*100ms) both}
  @keyframes traceCount{0%{transform:scaleX(0);opacity:0}14%,76%{opacity:1}88%,100%{transform:scaleX(1)}100%{opacity:0}}
- @keyframes plusIn{from{transform:scale(.25) rotate(-90deg)}65%{transform:scale(1.15) rotate(5deg);text-shadow:0 0 24px #d1ff4577}to{transform:none}}
- @keyframes finishCount{0%,100%{transform:none}32%{transform:scale(1.035);text-shadow:0 0 26px #d1ff454a}}
+ @keyframes plusIn{from{transform:scale(.25) rotate(-90deg)}65%{transform:scale(1.15) rotate(5deg)}to{transform:none}}
+ @keyframes finishCount{0%,100%{transform:none}32%{transform:scale(1.035)}}
 }
 #menuToggle{display:none}
 header{z-index:5}
