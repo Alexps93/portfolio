@@ -36,64 +36,64 @@ for(let d of [dialog,full]){
  d.ontouchstart=e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY};
  d.ontouchend=e=>{let delta=startX-e.changedTouches[0].clientX;if(Math.abs(delta)>60&&Math.abs(startY-e.changedTouches[0].clientY)<48)paint(frame+Math.sign(delta))};
 }
-const ribbon=[[0,1],[4,0],[6,1],[10,2],[1,2],[0,0],[4,2],[6,0],[10,1],[0,2],[1,3],[6,2]];
-const miniWidths={12:560,15:560,18:560,89:560,95:560,114:460,115:460,163:560,188:560,191:560,226:560,231:560};
+const miniWidths={12:560,89:560,114:460,188:560,231:560};
 function previewImage(id,sizes,lazy=false){
  const src=image(id,true);
  const responsive=miniWidths[id]?' sizes="'+sizes+'" srcset="assets/mini/'+id+'.webp 280w, '+src+' '+miniWidths[id]+'w"':'';
  return '<img alt=""'+(lazy?' loading="lazy"':'')+responsive+' src="'+src+'">';
 }
-for(let copy=0;copy<2;copy++)for(let [i,j] of ribbon){
- const d=projects[i],id=d[6][j];
- const sizes='(max-width: 893px) 125px, (min-width: 1786px) 250px, 14vw';
- const b=button(d[0]+' — '+d[7][j],previewImage(id,sizes),()=>show(i,j));
- if(copy){b.tabIndex=-1;b.setAttribute('aria-hidden','true')}
- $('.rail').append(b)
-}
-$('#motion').onclick=()=>{
- const paused=document.body.classList.toggle('paused');
- $('#motion').textContent=paused?'▶':'Ⅱ';$('#motion').setAttribute('aria-label',paused?'Reproduzir galeria':'Pausar galeria');
-};
-
 // Os números de projeto mantêm a associação com as galerias originais.
 const cases=[
- {id:0, sub:'Receitas em vídeo, animação e campanhas', site:3, search:'S.A. Alimentos'},
- {id:6, sub:'Filmes de degustação e direção de arte', search:'Onda Clara'},
- {id:4, sub:'Entrevistas, fotografia e campanhas de varejo', search:'Excelência'},
- {id:10, sub:'Campanhas de saúde e identidade visual'},
- {id:1, sub:'Conteúdo para redes sociais e site', site:2, search:'Vida Regularização'}
+ {id:0, cover:0, ratio:.8, sub:'Receitas em vídeo, animação e campanhas', site:3, search:'S.A. Alimentos'},
+ {id:1, cover:2, ratio:.8, sub:'Conteúdo para redes sociais e site', site:2, search:'Vida Regularização'},
+ {id:6, cover:0, ratio:1, sub:'Filmes de degustação e direção de arte', search:'Onda Clara'},
+ {id:10, cover:1, ratio:1, sub:'Campanhas de saúde e identidade visual'},
+ {id:4, cover:0, ratio:.8, sub:'Entrevistas, fotografia e campanhas de varejo', search:'Excelência'}
 ];
-function card(i,subtitle='',size=''){
- const [name,sub,type,,,,imgs,,tone]=projects[i],web=type==='Sites';
- const group=web||size||imgs.length===1?[imgs[0]]:[imgs[1],imgs[2],imgs[0]];
- const art=group.map(id=>previewImage(id,'(max-width: 760px) 35vw, 17vw',true)).join('');
- const b=button(name+' — '+(subtitle||sub),'<span class="art">'+art+'</span><span class="info"><b>'+name+'</b><small>'+(subtitle||sub)+'</small><i>'+arrow+'</i></span>',()=>show(i));
- b.className='card '+(web?'web ':'')+size;b.style.setProperty('--tone',tone);
+function card(i,feature=null,compact=false){
+ const [name,sub,,,,,imgs,,tone]=projects[i];
+ const cover=feature?.cover??0,id=imgs[cover];
+ const sizes=feature?'(max-width: 900px) 214px, (max-width: 1680px) 23vw, 390px':compact?'(max-width: 580px) 44vw, 90px':'(max-width: 760px) 80vw, 30vw';
+ const art=previewImage(id,sizes,true);
+ const caption='<b>'+name+'</b>'+(feature?'':'<small>'+sub+'</small>')+'<i>'+arrow+'</i>';
+ const b=button(name+' — '+(feature?.sub||sub),'<span class="art">'+art+'</span><span class="info">'+caption+'</span>',()=>show(i,cover));
+ b.className='card '+(feature?'feature':compact?'compact':'web');
+ b.dataset.project=i;
+ b.style.setProperty('--tone',tone);
+ if(feature)b.style.setProperty('--ratio',feature.ratio);
  return b;
 }
+const grid=$('#grid'),projectNav=$('#projectNav');
+const [backProject,forwardProject]=projectNav.children;
+function projectControls(){
+ const remaining=grid.scrollWidth-grid.clientWidth;
+ projectNav.hidden=remaining<=1;
+ backProject.disabled=grid.scrollLeft<=1;
+ forwardProject.disabled=grid.scrollLeft>=remaining-1;
+}
+function scrollProjects(direction){
+ const left=grid.getBoundingClientRect().left;
+ const steps=Array.from(grid.children,el=>el.getBoundingClientRect().left-left);
+ if(direction<0)steps.reverse();
+ const step=steps.find(x=>x*direction>2);
+ if(step!=null)grid.scrollBy({left:step});
+}
+backProject.onclick=()=>scrollProjects(-1);
+forwardProject.onclick=()=>scrollProjects(1);
+grid.addEventListener('scroll',projectControls,{passive:true});
+new ResizeObserver(projectControls).observe(grid);
 function caseGrid(type){
  all('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===type));
- const siteView=type==='Sites';
- $('#grid').classList.toggle('sites',siteView);
- if(siteView){$('#grid').replaceChildren(...[1,2,3].map(i=>card(i)));return}
- const ids=type==='Campanhas'?[0,6,4,10]:cases.map(c=>c.id);
- $('#grid').classList.toggle('allCases',ids.length===5);
- $('#grid').replaceChildren(...ids.map(i=>{
-  const c=cases.find(c=>c.id===i);
-  const el=document.createElement('article');
-  el.append(card(i,c.sub));
-  const line=document.createElement('div');line.className='quick';
-  if(c.search)line.append(button('Assistir aos vídeos de '+projects[i][0],'▶ Vídeos',()=>{show(i);focusMedia()}));
-  if(i===1)line.append(button('Ver projeto de regularização de obras','Regularização de obras ↗',()=>show(2)));
-  if(i===0)line.append(button('Ver site de cotação de produtos','Site e cotação ↗',()=>show(3)));
-  if(line.childElementCount)el.append(line);
-  return el;
- }));
+ const cards=type==='Sites'?[1,2,3].map(i=>card(i)):
+  cases.filter(c=>type==='Todos'||projects[c.id][2]===type).map(c=>card(c.id,c));
+ grid.replaceChildren(...cards);
+ grid.scrollTo({left:0,behavior:'instant'});
+ projectControls();
 }
 for(const cat of ['Todos','Campanhas','Sites'])$('#filters').append(button(cat,cat,()=>caseGrid(cat)));
 caseGrid('Todos');
 for(const [id,ids] of [['agency',[11,12,13,14,7,15,16,17,18,19,20,21]],['freelance',[22,23,24,25]],['photoList',[8,9]]]){
- for(const i of ids)$('#'+id).append(card(i,'','compact'));
+ for(const i of ids)$('#'+id).append(card(i,null,true));
 }
 const outcomes={
  3:'Participei da criação de dois sites e três aplicativos internos da S.A. Alimentos.',
@@ -133,17 +133,53 @@ const cinema=$('#cinema'),player=$('#theater video'),form=$('#finder');
 const duration=f=>Math.floor(f.seconds/60)+':'+String(f.seconds%60).padStart(2,'0');
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
 const format=f=>f.vertical?'Vertical':'Horizontal';
-for(const key of ['kind','seg']){
- for(const value of [...new Set(films.map(x=>x[key]))].sort((a,b)=>a.localeCompare(b,'pt-BR')))
-  $('#'+key).add(new Option(value,value));
+// Cada trabalho pertence a um grupo. A segunda abertura da campanha 3 fica no mesmo player.
+const filmGroups=[
+ ['Animação','Animações',7],
+ ['Campanha','Campanhas publicitárias',3],
+ ['Comercial de TV','Comerciais de TV',14],
+ ['Institucional','Institucionais',38],
+ ['Receita e produto','Receitas e produtos',6],
+ ['Cobertura','Cobertura de eventos',25],
+ ['Filme social','Ensaios e homenagens',21],
+ ['Programa eleitoral','Campanhas eleitorais',11]
+].map(([key,name,cover])=>({key,name,cover:byId.get(cover),items:[]}));
+const groupsByKind=new Map(filmGroups.map(g=>[g.key,g]));
+for(const id of order){
+ const film=byId.get(id);
+ const key=film.seg==='Política'?'Programa eleitoral':film.kind;
+ groupsByKind.get(key).items.push(film);
 }
+const posterPath=f=>f.path.replace('filmes/','filmes/capas/')+'.webp';
+function videoCount(items){
+ const n=items.length+Number(items.some(f=>f.id===3));
+ return n===1?'1 vídeo':n+' vídeos';
+}
+const groupGrid=$('#filmGroups'),backGroups=$('#backGroups'),more=$('#more'),toggleFilters=$('#toggleFilters');
+toggleFilters.onclick=()=>toggleFilters.setAttribute('aria-expanded',toggleFilters.getAttribute('aria-expanded')!=='true');
+for(const g of filmGroups){
+ $('#kind').add(new Option(g.name,g.key));
+ const amount=videoCount(g.items);
+ const cover='<span class="still"><img loading="lazy" decoding="async" width="512" height="288" alt="" src="'+posterPath(g.cover)+'"><small>'+amount+'</small></span>';
+ const open=button('Ver '+g.name+' · '+amount,cover+'<b>'+g.name+arrow+'</b>',()=>{
+  $('#kind').value=g.key;
+  listFilms();
+  backGroups.focus({preventScroll:true});
+  $('#videos .title').scrollIntoView({block:'start'});
+ });
+ open.className='collection';
+ open.setAttribute('aria-controls','reels');
+ groupGrid.append(open);
+}
+for(const value of [...new Set(films.map(x=>x.seg))].sort((a,b)=>a.localeCompare(b,'pt-BR')))
+ $('#seg').add(new Option(value,value));
 let results=[],expanded=false,current=0;
 function focusMedia(){
  const m=$('#caseMedia');
  m.focus({preventScroll:true});m.scrollIntoView({block:'start',behavior:'instant'});
 }
 function tile(f,group=null){
- const poster='<span class="still"><img loading="lazy" decoding="async" width="512" height="288" src="'+f.path.replace('filmes/','filmes/capas/')+'.webp" alt=""><span class="play">▶</span><time>'+duration(f)+'</time></span>';
+ const poster='<span class="still"><img loading="lazy" decoding="async" width="512" height="288" src="'+posterPath(f)+'" alt=""><span class="play">▶</span><time>'+duration(f)+'</time></span>';
  const title='<span class="eyebrow">'+f.brand+'</span><b>'+f.title+'</b><small>'+f.kind+' · '+f.seg+(f.id===3?' · 2 versões':'')+'</small>';
  const b=button('Assistir a '+f.title+' — '+f.brand,poster+title,()=>watch(f.id,group||results));
  b.className='reel';b.dataset.id=f.id;
@@ -151,22 +187,66 @@ function tile(f,group=null){
 }
 function listFilms(){
  const pattern=normalize($('#term').value);
- results=order.map(i=>byId.get(i)).filter(f=>{
-  const words=[f.brand,f.title,f.kind,f.seg,f.story,format(f),f.credit||''];
-  if(f.id===3)words.push(byId.get(4).title,byId.get(4).story);
-  return (!$('#kind').value||$('#kind').value===f.kind)&&(!$('#seg').value||$('#seg').value===f.seg)&&(!$('#shape').value||$('#shape').value===format(f))&&words.some(w=>normalize(w).includes(pattern));
- });
- const n=results.length,visible=expanded?results:results.slice(0,6);
- $('#total').textContent=n===order.length?'46 trabalhos · 47 vídeos':n===1?'1 trabalho':n+' trabalhos';
- $('#reels').replaceChildren(...visible.map(f=>tile(f)));
- $('#empty').hidden=!!n;$('#more').hidden=n<=6;
- $('#more').textContent=expanded?'Mostrar menos ↑':'Ver os '+n+' trabalhos ↓';
- $('.expand a').hidden=!expanded||n<=6;
+ const kind=$('#kind').value,seg=$('#seg').value,shape=$('#shape').value;
+ const browsing=!expanded&&!pattern&&!kind&&!seg&&!shape;
+ const active=[kind,seg,shape].filter(Boolean).length;
+ toggleFilters.textContent=active?'Filtros ('+active+')':'Filtros';
+ const sections=[];
+ results=[];
+ for(const g of filmGroups){
+  if(kind&&kind!==g.key)continue;
+  const items=g.items.filter(f=>{
+   if((seg&&seg!==f.seg)||(shape&&shape!==format(f)))return false;
+   if(!pattern)return true;
+   const words=[g.name,f.brand,f.title,f.kind,f.seg,f.story,format(f),f.credit||''];
+   if(f.id===3)words.push(byId.get(4).title,byId.get(4).story);
+   return words.some(w=>normalize(w).includes(pattern));
+  });
+  if(!items.length)continue;
+  results.push(...items);
+  if(browsing)continue;
+  const section=document.createElement('section'),heading=document.createElement('h3');
+  heading.textContent=g.name;
+  const number=document.createElement('span');
+  number.textContent=videoCount(items);
+  heading.append(number);
+  const row=document.createElement('div');
+  row.className='filmList';
+  row.append(...items.map(f=>tile(f,items)));
+  section.append(heading,row);
+  sections.push(section);
+ }
+ const n=results.length;
+ $('#total').textContent=(n===1?'1 trabalho':n+' trabalhos')+' · '+videoCount(results);
+ groupGrid.hidden=!browsing;
+ backGroups.hidden=browsing;
+ $('#reels').replaceChildren(...sections);
+ $('#empty').hidden=!!n;
+ more.hidden=!n;
+ more.textContent=browsing?'Ver todos os vídeos ↓':'Voltar aos grupos ↑';
+ $('.expand a').hidden=browsing||n<=6;
 }
-form.onsubmit=e=>{e.preventDefault();expanded=true;listFilms()};
-form.oninput=()=>{expanded=true;listFilms()};
-form.onreset=()=>{expanded=false;setTimeout(listFilms,0)};
-$('#more').onclick=()=>{expanded=!expanded;listFilms();if(!expanded)$('#videos').scrollIntoView();else $('#reels').children[6]?.focus({preventScroll:true})};
+function returnToGroups(){
+ const i=$('#kind').selectedIndex-1;
+ toggleFilters.setAttribute('aria-expanded','false');
+ form.reset();
+ requestAnimationFrame(()=>{
+  const target=groupGrid.children[i]||groupGrid.firstElementChild;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'center'});
+ });
+}
+form.onsubmit=e=>{e.preventDefault();listFilms()};
+form.oninput=()=>{expanded=false;listFilms()};
+form.onreset=()=>{expanded=false;requestAnimationFrame(listFilms)};
+backGroups.onclick=returnToGroups;
+more.onclick=()=>{
+ if(groupGrid.hidden){returnToGroups();return}
+ expanded=true;
+ listFilms();
+ backGroups.focus({preventScroll:true});
+ $('#videos .title').scrollIntoView({block:'start'});
+};
 let queue=[];
 function watch(id,items=results){
  queue=items;

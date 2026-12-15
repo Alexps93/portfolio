@@ -1,4 +1,4 @@
-#trajetoria{margin:clamp(58px,6.6vw,116px) auto 0}
+#trajetoria{margin:clamp(10px,1.4vw,24px) auto 0}
 #trajetoria .metrics-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
 #trajetoria .label{margin:0;line-height:1.4}
 #trajetoria svg{width:1.28em;height:1.28em;flex-shrink:0;stroke:var(--acid);stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.7}
@@ -144,7 +144,6 @@ header nav.shown a{display:block;padding:12px;font-size:14px}
 #outcome{margin-top:20px;border-left:3px solid var(--acid);padding:3px 0 3px 16px}
 #outcome strong{color:var(--acid);font:600 12px Space;letter-spacing:.09em;text-transform:uppercase}
 #outcome p{margin:5px 0 0;font-size:15px;line-height:1.5}
-#viaSummary{max-width:72ch;line-height:1.6;color:#cfcfd4;margin:-6px 0 25px}
 #skills-list details p{margin-bottom:0}
 
 #skills-list .tools{margin:14px 0 0;display:grid}
