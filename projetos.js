@@ -5,7 +5,7 @@ const projects = [
   "Campanhas",
   "O que o padeiro vê num pacote de farinha?",
   "Quem compra farinha para trabalhar já está pensando no pão que vai sair do forno. Por isso, nas campanhas da S.A., dei ao produto pronto tanto espaço quanto à embalagem. Na arte do Dia do Waffle, a mistura fica atrás do prato. Na frente, o waffle com morangos.",
-  "Com as equipes de vendas e marketing, planejei o calendário de campanhas. O Dia do Sorvete rendeu uma receita para o balcão. Na Páscoa, a cozinha foi parar no shopping e as crianças escolheram o recheio do próprio ovo.",
+  "Planejei o calendário com as equipes de vendas e marketing. No vídeo do Dia do Sorvete, acompanhei o creme de Ovomaltine pela borda do copo. Para a campanha Cliente Premiado, usei animação para mostrar como uma compra virava números da sorte.",
   [
    188,
    191,
@@ -30,11 +30,11 @@ const projects = [
  ],
  [
   "Vida Contabilidade",
-  "Site e automação de conteúdo",
+  "Redes sociais e site",
   "Sites",
   "A pergunta que chega ao escritório",
-  "Como evitar a malha fina? O que muda para o MEI com uma regra nova? Usei essas dúvidas como pauta para as redes da Vida Contabilidade. Também desenvolvi o site do escritório, onde o empresário pode buscar notícias por assunto, consultar os serviços e falar com a equipe.",
-  "Para ajudar quem escreve, desenvolvi uma ferramenta que reúne notícias de fontes oficiais e sugere pautas. A equipe revisa o texto e vê como ele vai aparecer no site e no Instagram antes de publicar.",
+  "Como evitar a malha fina? O que muda para o MEI com uma regra nova? Usei essas perguntas como ponto de partida para as pautas e as artes da Vida Contabilidade. Na campanha de regularização de obras, a dúvida sobre a contratação da mão de obra virou vídeo.",
+  "Também criei o site do escritório e uma ferramenta que reúne notícias de fontes oficiais e sugere pautas. Antes de publicar, a equipe revisa o texto e confere como ele vai aparecer no site e no Instagram.",
   [
    "s0",
    "s3",
@@ -76,11 +76,11 @@ const projects = [
  ],
  [
   "S.A. Alimentos",
-  "Site e automação comercial",
+  "Site de cotação e catálogo digital",
   "Sites",
   "Do código do produto à cotação",
-  "O confeiteiro pode saber o nome do ingrediente ou ter só o código anotado. Desenvolvi o site da distribuidora com uma busca que aceita os dois. Ele também pode navegar por categoria, ajustar as quantidades e pedir uma cotação pelo WhatsApp.",
-  "Do lado de quem vende, desenvolvi um gerador de catálogos. A equipe escolhe os produtos e a aplicação monta automaticamente um catálogo para enviar ao cliente.",
+  "O confeiteiro pode saber o nome do ingrediente ou ter só o código anotado. No site que criei para a distribuidora, ele pode pesquisar das duas formas. Ele também pode navegar por categoria, ajustar as quantidades e pedir uma cotação pelo WhatsApp.",
+  "Na área interna, a equipe de vendas escolhe os produtos e o catálogo fica pronto para enviar ao cliente.",
   [
    "s2",
    "s4",
@@ -99,7 +99,7 @@ const projects = [
   "Campanhas",
   "Quem vende também precisa conhecer o produto",
   "Uma oferta de Black Friday precisa mostrar de imediato quanto custa e em que condições dá para comprar. Já no encontro com a Intelbras, havia tempo para ver os equipamentos de perto e ouvir as dúvidas de quem ia revendê-los.",
-  "Estruturei a identidade visual da distribuidora e criei peças para as lojas e a equipe. Nos eventos, fotografei as demonstrações e gravei entrevistas com a fabricante e a distribuidora.",
+  "Nos eventos, gravei entrevistas com a fabricante e a distribuidora e fotografei as demonstrações. Também trabalhei na identidade visual e nas peças de campanha para as lojas.",
   [
    89,
    87,

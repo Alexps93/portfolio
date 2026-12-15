@@ -57,16 +57,16 @@ $('#motion').onclick=()=>{
 
 // Os números de projeto mantêm a associação com as galerias originais.
 const cases=[
- {id:0, sub:'Receitas em vídeo e catálogo para vendas', site:3, search:'S.A. Alimentos'},
- {id:1, sub:'Sites e automação de notícias', site:2, search:'Vida Regularização'},
- {id:4, sub:'Ofertas, encontros com revendas e treinamento', search:'Excelência'},
- {id:6, sub:'Direção de arte e filmes de degustação', search:'Onda Clara'},
- {id:10, sub:'A nova marca nas campanhas de saúde'}
+ {id:0, sub:'Receitas em vídeo, animação e campanhas', site:3, search:'S.A. Alimentos'},
+ {id:6, sub:'Filmes de degustação e direção de arte', search:'Onda Clara'},
+ {id:4, sub:'Entrevistas, fotografia e campanhas de varejo', search:'Excelência'},
+ {id:10, sub:'Campanhas de saúde e identidade visual'},
+ {id:1, sub:'Conteúdo para redes sociais e site', site:2, search:'Vida Regularização'}
 ];
 function card(i,subtitle='',size=''){
  const [name,sub,type,,,,imgs,,tone]=projects[i],web=type==='Sites';
  const group=web||size||imgs.length===1?[imgs[0]]:[imgs[1],imgs[2],imgs[0]];
- const art=group.map(id=>previewImage(id,'auto, (max-width: 760px) 35vw, 17vw',true)).join('');
+ const art=group.map(id=>previewImage(id,'(max-width: 760px) 35vw, 17vw',true)).join('');
  const b=button(name+' — '+(subtitle||sub),'<span class="art">'+art+'</span><span class="info"><b>'+name+'</b><small>'+(subtitle||sub)+'</small><i>'+arrow+'</i></span>',()=>show(i));
  b.className='card '+(web?'web ':'')+size;b.style.setProperty('--tone',tone);
  return b;
@@ -76,27 +76,27 @@ function caseGrid(type){
  const siteView=type==='Sites';
  $('#grid').classList.toggle('sites',siteView);
  if(siteView){$('#grid').replaceChildren(...[1,2,3].map(i=>card(i)));return}
- const ids=type==='Campanhas'?[0,4,6,10]:cases.map(c=>c.id);
+ const ids=type==='Campanhas'?[0,6,4,10]:cases.map(c=>c.id);
  $('#grid').classList.toggle('allCases',ids.length===5);
  $('#grid').replaceChildren(...ids.map(i=>{
   const c=cases.find(c=>c.id===i);
   const el=document.createElement('article');
   el.append(card(i,c.sub));
   const line=document.createElement('div');line.className='quick';
-  if(i===1)line.append(button('Ver projeto de regularização de obras','Regularização de obras ↗',()=>show(2)));
-  if(i===0)line.append(button('Ver site e automação comercial','Site e cotação ↗',()=>show(3)));
   if(c.search)line.append(button('Assistir aos vídeos de '+projects[i][0],'▶ Vídeos',()=>{show(i);focusMedia()}));
+  if(i===1)line.append(button('Ver projeto de regularização de obras','Regularização de obras ↗',()=>show(2)));
+  if(i===0)line.append(button('Ver site de cotação de produtos','Site e cotação ↗',()=>show(3)));
   if(line.childElementCount)el.append(line);
   return el;
  }));
 }
-for(const cat of ['Todos','Sites','Campanhas'])$('#filters').append(button(cat,cat,()=>caseGrid(cat)));
+for(const cat of ['Todos','Campanhas','Sites'])$('#filters').append(button(cat,cat,()=>caseGrid(cat)));
 caseGrid('Todos');
 for(const [id,ids] of [['agency',[11,12,13,14,7,15,16,17,18,19,20,21]],['freelance',[22,23,24,25]],['photoList',[8,9]]]){
  for(const i of ids)$('#'+id).append(card(i,'','compact'));
 }
 const outcomes={
- 0:'Participei do desenvolvimento de dois sites e três aplicativos internos da S.A. Alimentos.',
+ 3:'Participei da criação de dois sites e três aplicativos internos da S.A. Alimentos.',
  4:'As campanhas ajudaram a equipe comercial a receber novos contatos e a marca a ganhar seguidores.',
  10:'O laboratório adotou a nova marca nos materiais institucionais. Também trabalhei com a equipe comercial e participei da implantação da ISO 9001.'
 };
@@ -110,11 +110,6 @@ function buildLinks(i){
  }
  const links=$('#caseLinks');links.replaceChildren();
  const c=cases.find(x=>x.id===i||x.site===i);
- if(c?.site!==undefined){
-  const other=c.id===i?c.site:c.id;
-  const title=({0:'Campanhas de produto',1:'Vida Contabilidade',2:'Regularização de Obras',3:'Cotação e catálogo digital'})[other];
-  links.append(button(title,title+' ↗',()=>show(other)));
- }
  const media=$('#caseMedia');
  const ids=({0:[0,2,3,1,5,6,9,43,46,49],1:[47],4:[33,34,35],6:[26,27,28,29,30],13:[22]})[c?.id??i]||[];
  const group=ids.map(id=>byId.get(id));
@@ -125,6 +120,11 @@ function buildLinks(i){
   const name=count===1?'1 vídeo':count+' vídeos';
   media.querySelector('h3').textContent='Vídeos · '+projects[c?.id??i][0];
   links.append(button('Ver '+name,'▶ '+name+' ↓',()=>focusMedia()));
+ }
+ if(c?.site!==undefined){
+  const other=c.id===i?c.site:c.id;
+  const title=({0:'Campanhas de produto',1:'Vida Contabilidade',2:'Regularização de Obras',3:'Cotação e catálogo digital'})[other];
+  links.append(button(title,title+' ↗',()=>show(other)));
  }
 }
 const byId=new Map(films.map(f=>[f.id,f]));
@@ -214,5 +214,4 @@ cinema.onkeydown=e=>{
  if(e.key==='ArrowRight')step(1);
 };
 listFilms();
-$('#firstFilm').onclick=()=>watch(31,order.map(key=>byId.get(key)));
 

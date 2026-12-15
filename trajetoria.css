@@ -157,6 +157,13 @@ header nav.shown a{display:block;padding:12px;font-size:14px}
 .maintext p{text-wrap:balance}
 .maintext p strong{display:block;font-weight:750;color:var(--paper);margin-bottom:.18em}
 .bio p,.mission p,#experiencias p,.contactBox p,.story p{text-wrap:pretty}
-.story-link{color:var(--acid);text-decoration:underline;text-underline-offset:.17em;letter-spacing:inherit}
-.story-link:hover{color:var(--paper)}
+.maintext .work-link{position:relative;z-index:1;width:fit-content;max-width:100%;padding-block:5px;margin-block:-5px}
+.maintext .work-link i{flex:none}
+.maintext .bio-link{display:inline-block;min-height:24px}
+.maintext .bio-link span{color:var(--acid);text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em}
+.maintext :is(.work-link,.bio-link):is(:hover,:focus-visible),
+.maintext:has(.jump:is(:hover,:focus-visible)) .bio-link,
+.maintext:has(.bio-link:is(:hover,:focus-visible)) .jump,
+.maintext:has(.cta:is(:hover,:focus-visible)) .work-link{color:var(--acid)}
+.maintext:has(.work-link:is(:hover,:focus-visible)) .cta{background:white}
 #trajetoria .label i{flex:none}

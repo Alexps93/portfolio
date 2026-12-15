@@ -18,7 +18,7 @@
    ],
    [
     "Legendas animadas",
-    "<strong>Cadência</strong> (aplicativo que criei para gerar e sincronizar legendas automaticamente)"
+    "<strong>Cadência</strong> para gerar e sincronizar legendas com a fala"
    ],
    [
     "Exportação e compressão",
@@ -33,7 +33,7 @@
   [
    [
     "Pautas e calendário",
-    "Ferramentas de IA e de produtividade"
+    "ChatGPT, Claude, Word e Excel"
    ],
    [
     "Peças e vídeos",
@@ -61,48 +61,6 @@
   ],
   "O reflexo do metal pode esconder a cor de uma pedra. Na hora de fotografar, mudo o ângulo até conseguir ver o desenho da joia. No tratamento, confiro se a cor na foto é fiel à da peça.",
   "photo"
- ],
- [
-  "Sites, aplicações e automação",
-  [
-   [
-    "Interfaces",
-    "HTML, CSS e JavaScript"
-   ],
-   [
-    "Aplicações",
-    "Node.js, Canvas e FFmpeg"
-   ],
-   [
-    "Automação e programação",
-    "ChatGPT e Codex"
-   ]
-  ],
-  "Desenvolvo sites em que o cliente pode escolher produtos e pedir uma cotação. Para quem trabalha nos bastidores, crio aplicações que automatizam a montagem de catálogos e a seleção de notícias para a equipe revisar e publicar.",
-  "web"
- ],
- [
-  "Inteligência artificial (IA)",
-  [
-   [
-    "Pesquisa e roteiros",
-    "ChatGPT e Claude"
-   ],
-   [
-    "Criação visual com IA",
-    "Google Flow e Dreamina"
-   ],
-   [
-    "Programação",
-    "Codex"
-   ],
-   [
-    "Transcrição e legendas",
-    "Cadência, Whisper e FFmpeg"
-   ]
-  ],
-  "Onde termina uma legenda quando alguém faz uma pausa no meio da frase? Criei o Cadência para trabalhar com o ritmo de quem fala. O aplicativo usa o Whisper para transcrever o áudio, divide as frases pelas pausas e destaca cada palavra na hora certa. Reviso o texto e levo as legendas animadas para o Premiere. Também uso IA para pesquisar, escrever roteiros e programar.",
-  "ai"
  ],
  [
   "Design gráfico",
@@ -137,6 +95,48 @@
   ],
   "Quando uma campanha envolve criação e vendas, combino com a equipe quem confere a oferta, quem aprova a arte e quando a peça vai ao ar. Também preparo treinamentos e acompanho as metas com o time.",
   "tasks"
+ ],
+ [
+  "Inteligência artificial (IA)",
+  [
+   [
+    "Pesquisa e roteiros",
+    "ChatGPT e Claude"
+   ],
+   [
+    "Criação visual com IA",
+    "Google Flow e Dreamina"
+   ],
+   [
+    "Programação",
+    "Codex"
+   ],
+   [
+    "Transcrição e legendas",
+    "Cadência, Whisper e FFmpeg"
+   ]
+  ],
+  "Uso IA para explorar ideias de roteiro, testar imagens e preparar legendas. Na edição, ouço a fala mais uma vez. Às vezes, uma pausa muda o sentido da frase e o momento em que cada palavra deve aparecer.",
+  "ai"
+ ],
+ [
+  "Sites, aplicações e automação",
+  [
+   [
+    "Interfaces",
+    "HTML, CSS e JavaScript"
+   ],
+   [
+    "Aplicações",
+    "Node.js, Canvas e FFmpeg"
+   ],
+   [
+    "Automação e programação",
+    "ChatGPT e Codex"
+   ]
+  ],
+  "Em algumas campanhas, o trabalho continua depois do anúncio. Já criei páginas de atendimento e ajudei equipes a preparar notícias e catálogos com menos trabalho manual.",
+  "web"
  ]
 ];
  const list=q('#skills-list');
