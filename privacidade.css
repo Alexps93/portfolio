@@ -1,0 +1,18 @@
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-size:14px}
+.foot-links>*:is(:hover,:focus-visible),.permalink:hover{text-decoration:underline;text-underline-offset:4px}
+.permalink{display:inline-block;font-size:14px;color:var(--acid);padding:8px 0}
+#related .permalink{display:block}
+#privacy-panel{position:fixed;z-index:100;bottom:max(14px,env(safe-area-inset-bottom));right:16px;max-width:min(650px,calc(100% - 32px));max-height:70dvh;overflow:auto;background:#202023;color:#fff;border:1px solid #ffffff42;box-shadow:0 8px 32px #0004;border-radius:16px;padding:18px 20px;font:500 14px/1.45 Manrope,Arial,sans-serif}
+#privacy-panel:not([hidden]){display:flex;gap:20px;align-items:center}
+#privacy-panel p{color:#dddde0;margin:0}
+#privacy-panel summary,#privacy-panel a{cursor:pointer;color:var(--acid)}
+#privacy-panel div+div{display:flex;gap:8px}
+#privacy-panel button{border:1px solid var(--acid);color:var(--acid);font-weight:750;border-radius:99px;padding:11px 17px}
+#privacy-panel button:is(:hover,:focus-visible){color:#141416;background:var(--acid)}
+@media(max-width:680px){
+ #privacy-panel:not([hidden]){display:block;padding:10px 14px;font-size:13px}
+ #privacy-panel div+div{margin-top:8px}
+ #privacy-panel button{flex:1;padding:9px 12px}
+}
+
+body:has(#privacy-panel:not([hidden])){padding-bottom:160px}

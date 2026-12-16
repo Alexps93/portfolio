@@ -21,6 +21,23 @@ let index=0,frame=0,startX,startY;
 function button(label,html,fn){
  const b=document.createElement('button');if(label)b.setAttribute('aria-label',label);b.innerHTML=html;b.onclick=fn;return b;
 }
+// A navegação comum mantém o modal. O link também funciona em outra aba.
+function workLink(href,label,html,open){
+ const a=document.createElement('a');
+ a.href=href;
+ if(label)a.setAttribute('aria-label',label);
+ a.innerHTML=html;
+ a.onclick=e=>{
+  if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();open();
+ };
+ a.onkeydown=e=>{if(e.key===' '){e.preventDefault();a.click()}};
+ return a;
+}
+function permalink(href,label){
+ const a=document.createElement('a');a.href=href;a.textContent=label+' ↗';
+ a.className='permalink';return a;
+}
 function paint(n){
  const [brand,,,,,,imgs,alts]=projects[index];
  frame=(n+imgs.length)%imgs.length;
@@ -44,6 +61,7 @@ function show(i,n=0){
  $('#case .story p+p').hidden=!more;
  buildLinks(i);
  paint(n);if(!dialog.open)dialog.showModal();
+ window.portfolioMetric?.('view_project',{project_name:brand,project_type:category});
  dialog.scrollTop=0;
 }
 $('#large').onclick=()=>{full.showModal();paint(frame)};
@@ -75,7 +93,7 @@ function card(i,feature=null,compact=false){
  const sizes=feature?'(max-width: 760px) 214px, '+(feature.ratio===1?'min(19vw, 320px)':'min(15vw, 260px)'):compact?'(max-width: 580px) 44vw, 90px':'(max-width: 760px) 80vw, 30vw';
  const art=previewImage(id,sizes);
  const caption='<b>'+name+'</b>'+(feature?'':'<small>'+sub+'</small>')+'<i>'+arrow+'</i>';
- const b=button(name+' — '+(feature?.sub||sub),'<span class="art">'+art+'</span><span class="info">'+caption+'</span>',()=>show(i,feature?.start??cover));
+ const b=workLink(routes.projects[i],name+' — '+(feature?.sub||sub),'<span class="art">'+art+'</span><span class="info">'+caption+'</span>',()=>show(i,feature?.start??cover));
  b.className='card '+(feature?'feature':compact?'compact':'web');
  b.dataset.project=i;
  b.style.setProperty('--tone',tone);
@@ -162,7 +180,7 @@ function buildLinks(i){
  if(['Via Multimídia','Meus clientes freelance'].includes(data[2])){
   $('#area').textContent=(data[2]==='Via Multimídia'?'Via Multimídia':'Cliente freelance')+' · '+data[1];
  }
- const links=$('#caseLinks');links.replaceChildren();
+ const links=$('#caseLinks');links.replaceChildren(permalink(routes.projects[i],'Página do projeto'));
  const c=cases.find(x=>x.id===i||x.site===i);
  if(c?.site!==undefined){
   const other=c.id===i?c.site:c.id;
