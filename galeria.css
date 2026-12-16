@@ -123,10 +123,9 @@ nav{gap:3vw}nav a{font-size:12px}.maintext .cta{padding-inline:12px}.jump{margin
 #caseLinks:empty{display:none}
 #videos{background:#202023;scroll-margin-top:0}
 .showcase{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.25fr);align-items:center;gap:clamp(32px,5vw,90px)}
-#pulso-title{margin-block:.2em .26em;font-size:clamp(62px,7.5vw,120px)}
+.film-intro{container-type:inline-size}
+#pulso-title{margin-block:.26em .32em;font-size:clamp(46px,5.1vw,86px);font-size:min(5.1vw,20cqi);text-wrap:balance;line-height:1.02}
 .film-intro p{font-size:clamp(16px,1.34vw,22px);letter-spacing:-.02em;line-height:1.55;color:#d2d2d6;max-width:40ch;text-wrap:pretty}
-.soundtrack{display:flex;align-items:center;gap:10px;margin-top:clamp(20px,2.2vw,36px);font:500 14px/1.4 Space,Arial,sans-serif}
-.soundtrack svg{width:30px;height:24px;stroke:var(--acid);stroke-width:2.6;stroke-linecap:round}
 .film-player{position:relative;min-width:0}
 #pulso{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:15px;background:#0a0a0b}
 #pulso:focus-visible{outline:3px solid var(--acid);outline-offset:4px}
@@ -144,8 +143,7 @@ nav{gap:3vw}nav a{font-size:12px}.maintext .cta{padding-inline:12px}.jump{margin
 @media(max-width:960px){
  .showcase{grid-template-columns:minmax(0,1fr);gap:28px}
  .film-intro p{max-width:60ch}
- #pulso-title{font-size:clamp(54px,10vw,80px)}
- .soundtrack{margin-top:16px}
+ #pulso-title{font-size:clamp(48px,12vw,76px)}
 }
 @media(max-width:580px){
  #watch{--size:42px;padding:10px 15px 10px 10px;gap:9px;font-size:14px}

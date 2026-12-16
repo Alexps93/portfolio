@@ -94,12 +94,16 @@ for(const [n,i] of ids.entries()){
  entry(route,images.map((_,k)=>'<image:image><image:loc>'+home+src(k)+'</image:loc></image:image>').join(''));
 }
 const title='Pulso · Portfólio audiovisual de Alex Souza',route='pulso/';
-const description='Em 90 segundos, reuni cenas de campanhas, eventos sociais, filmes institucionais e animações. Uma seleção do meu trabalho com captação, edição e motion design.';
+const description='Em Pulso, Alex Souza reúne cenas de 46 trabalhos em 90 segundos, entre comerciais de TV, filmes institucionais, animações e coberturas de eventos.';
+const filmIntro='Para anunciar o Patos Music Fest, eu tinha 15\u00a0segundos. Para contar a história dos 15\u00a0anos da Izadora, deixei uma carta da família guiar a edição.';
+const filmClosing='Cada história pede um ritmo. Em Pulso, reuni 46 delas.';
 const src='filmes/pulso.mp4',img='filmes/pulso.webp',uploadDate='2026-12-16T12:40:06-03:00';
 const data={'@type':'VideoObject',name:title,url:home+route,mainEntityOfPage:home+route,description,thumbnailUrl:home+img,contentUrl:home+src,uploadDate,duration:'PT1M30S',creator:by,inLanguage:'pt-BR',genre:'Portfólio audiovisual'};
 const body=`<article class="film">
  <video controls playsinline width="1280" height="720" preload="none" aria-label="Pulso" data-title="Pulso" poster="../${img}" src="../${src}"><a href="../${src}">Assistir em MP4</a></video>
- <div><p class="tag">Portfólio audiovisual · 01:30</p><h1>Pulso<span>.</span></h1><p>${esc(description)}</p>
+ <div><p class="tag">Portfólio audiovisual · 01:30</p><h1>Pulso<span>.</span></h1>
+ <p>${esc(filmIntro)}</p>
+ <p>${esc(filmClosing)}</p>
  <a class="accent" href="../#contato">Conversar sobre um vídeo ↗</a></div></article>`;
 frame('pulso',route,'Pulso · Portfólio audiovisual',description,img,body,data,'',true);
 entry(route,`<video:video><video:thumbnail_loc>${home+img}</video:thumbnail_loc><video:title>${esc(title)}</video:title><video:description>${esc(description)}</video:description><video:content_loc>${home+src}</video:content_loc><video:duration>90</video:duration><video:publication_date>${uploadDate}</video:publication_date></video:video>`);
