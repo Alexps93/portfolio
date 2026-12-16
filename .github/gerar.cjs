@@ -36,13 +36,17 @@ const frame=(area,route,title,description,img,body,structured,attributes='',vide
  const page=esc(title+' | Alex Souza'),desc=esc(short(description));
  const canonical=home+route;
  const crumb=schema({'@type':'BreadcrumbList',itemListElement:[['Alex Souza',''],[section,area+'/'],...(root==='../'?[]:[[title,route]])].map(([name,p],i)=>({'@type':'ListItem',position:i+1,name,item:home+p}))});
+ const layout=video?`<main>${body}</main>`:`<header><a class="logo" href="${root}" aria-label="Alex Souza, início">AS<span>.</span></a>
+<nav aria-label="Portfólio"><a href="${root}projetos/">Projetos</a><a href="${root}pulso/">Pulso</a><a href="${root}#contato">Contato ↗</a></nav></header>
+<main>${body}</main>
+<footer><a href="${root}#sobre">Alex Souza · Videomaker e designer em Goiânia</a><div class="foot-links"><a href="${root}#contato">Fale comigo ↗</a><button data-privacy hidden>Privacidade e cookies</button></div></footer>`;
  const html=`<!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${page}</title>
 <meta name="description" content="${desc}">
 <meta name="author" content="Alex Souza">
-<meta name="theme-color" content="#141416">
+<meta name="theme-color" content="${video?'#000000':'#141416'}">
 <meta name="robots" content="max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="${root}icone.svg">
@@ -51,15 +55,13 @@ const frame=(area,route,title,description,img,body,structured,attributes='',vide
 <meta property="og:title" content="${page}"><meta property="og:description" content="${desc}">
 <meta property="og:image" content="${home+img}"><meta property="og:image:alt" content="${page}">
 <meta property="og:url" content="${canonical}"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="${root}trabalhos.css${video?'?v=642bd08a9e':''}"><link rel="stylesheet" href="${root}privacidade.css">
-<script defer src="${root}medicao.js?v=2"></script>
+<link rel="stylesheet" href="${root}trabalhos.css${video?'?v=8dbcfc741a':''}"><link rel="stylesheet" href="${root}privacidade.css">
+<script defer src="${root}medicao.js?v=${video?3:2}"></script>${video?`
+<script defer src="${root}tela-cheia.js?v=6509488466"></script>`:''}
 ${schema(structured)}
 ${crumb}
 </head><body ${attributes}>
-<header><a class="logo" href="${root}" aria-label="Alex Souza, início">AS<span>.</span></a>
-<nav aria-label="Portfólio"><a href="${root}projetos/">Projetos</a><a href="${root}pulso/">Pulso</a><a href="${root}#contato">Contato ↗</a></nav></header>
-<main>${body}</main>
-<footer><a href="${root}#sobre">Alex Souza · Videomaker e designer em Goiânia</a><div class="foot-links"><a href="${root}#contato">Fale comigo ↗</a><button data-privacy hidden>Privacidade e cookies</button></div></footer>
+${layout}
 </body></html>`;
  write(route+'index.html',html);
 };
@@ -97,10 +99,7 @@ const title='Pulso · Portfólio audiovisual de Alex Souza',route='pulso/';
 const description='Em Pulso, Alex Souza reúne cenas de 46 trabalhos em 90 segundos, entre comerciais de TV, filmes institucionais, animações e coberturas de eventos.';
 const src='filmes/pulso.mp4',img='filmes/pulso.webp',uploadDate='2026-12-16T12:40:06-03:00';
 const data={'@type':'VideoObject',name:title,url:home+route,mainEntityOfPage:home+route,description,thumbnailUrl:home+img,contentUrl:home+src,uploadDate,duration:'PT1M30S',creator:by,inLanguage:'pt-BR',genre:'Portfólio audiovisual'};
-const body=`<article class="film">
- <video controls playsinline width="1280" height="720" preload="none" aria-label="Pulso" data-title="Pulso" poster="../${img}" src="../${src}"><a href="../${src}">Assistir em MP4</a></video>
- <div><h1 class="tag">Portfólio audiovisual · 01:30</h1>
- <a class="accent" href="../#contato">Conversar sobre um vídeo ↗</a></div></article>`;
+const body=`<video controls playsinline width="1280" height="720" preload="metadata" aria-label="Pulso" data-title="Pulso" poster="../${img}" src="../${src}"><a href="../${src}">Assistir em MP4</a></video>`;
 frame('pulso',route,'Pulso · Portfólio audiovisual',description,img,body,data,'class="film-page"',true);
 entry(route,`<video:video><video:thumbnail_loc>${home+img}</video:thumbnail_loc><video:title>${esc(title)}</video:title><video:description>${esc(description)}</video:description><video:content_loc>${home+src}</video:content_loc><video:duration>90</video:duration><video:publication_date>${uploadDate}</video:publication_date></video:video>`);
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+map.join('\n')+'\n</urlset>');

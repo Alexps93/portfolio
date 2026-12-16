@@ -11,7 +11,7 @@
  panel.setAttribute('aria-label','Privacidade e cookies');
  panel.hidden=true;
  panel.innerHTML='<div><p>Posso usar cookies do Google Analytics para medir visitas e cliques?</p><details><summary>Como funciona</summary><p>Vejo a origem dos acessos, os projetos vistos, a reprodução do filme e cliques de contato. O nome e a mensagem do formulário ficam fora da medição. A escolha fica salva neste navegador por 6 meses. Você pode alterá-la no rodapé. Ao recusar, a medição para e os cookies desta página são removidos. <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener noreferrer">Como o Google usa os dados ↗</a></p></details></div><div><button type="button" value="no">Recusar</button><button type="button" value="yes">Aceitar</button></div>';
- document.body.append(panel);
+ if(settings)document.body.append(panel);
  const age=180*86400;
  let choice;
  try{
@@ -59,20 +59,22 @@
   if(allowed)tag('event',name,{...data,send_to:id});
  }
  window.portfolioMetric=track;
- settings.hidden=false;
- let editing=false;
- settings.onclick=()=>{
-  editing=true;panel.hidden=false;
-  panel.querySelector('button[value="'+(choice||'no')+'"]').focus();
- };
- panel.onclick=e=>{
-  const value=e.target.closest('button')?.value;
-  if(!value)return;
-  try{localStorage.setItem(key,JSON.stringify({value,expires:Date.now()+age*1000}))}catch{}
-  choice=value;panel.hidden=true;
-  if(editing)settings.focus({preventScroll:true});
-  if(value==='yes')activate();else stop();
- };
+ if(settings){
+  settings.hidden=false;
+  let editing=false;
+  settings.onclick=()=>{
+   editing=true;panel.hidden=false;
+   panel.querySelector('button[value="'+(choice||'no')+'"]').focus();
+  };
+  panel.onclick=e=>{
+   const value=e.target.closest('button')?.value;
+   if(!value)return;
+   try{localStorage.setItem(key,JSON.stringify({value,expires:Date.now()+age*1000}))}catch{}
+   choice=value;panel.hidden=true;
+   if(editing)settings.focus({preventScroll:true});
+   if(value==='yes')activate();else stop();
+  };
+ }
  window.addEventListener('storage',e=>{if(e.key===key||e.key===null){
   try{if(JSON.parse(e.newValue)?.value!=='yes')stop()}catch{stop()}
  }});
@@ -97,5 +99,5 @@
  },true);
  if(choice==='yes')activate();
  else if(choice==='no'||navigator.globalPrivacyControl)stop();
- else panel.hidden=false;
+ else if(settings)panel.hidden=false;
 })();

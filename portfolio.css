@@ -9,9 +9,9 @@ svg{width:1em;height:1em;display:block}img{display:block;max-width:100%}
 .skip{position:fixed;left:8px;top:-90px;padding:12px;background:#000;z-index:10}.skip:focus{top:8px}
 .wrap{max-width:1680px;padding-inline:var(--pad);margin:auto}
 .intro{position:relative;isolation:isolate;background:#141415;overflow:hidden}
-.hero-bg{position:absolute;inset:0 0 0 auto;width:84%;z-index:-1}
+.hero-bg{position:absolute;inset:0 0 0 auto;width:84%;z-index:-1;overflow:hidden}
 .hero-bg img{height:100%;width:100%;object-fit:cover;object-position:55% 18%}
-.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#141415,rgba(20,20,21,.78) 19%,transparent 54%),linear-gradient(0deg,#141415 0%,transparent 18%,transparent 88%,#14141570)}
+.hero-bg:after{content:"";position:absolute;inset:-1px;background:linear-gradient(90deg,#141415,rgba(20,20,21,.78) 19%,transparent 54%),linear-gradient(0deg,#141415 0%,transparent 18%,transparent 88%,#14141570)}
 header,nav,.linkedin,.label,.cta,.title,#filters,.under,.bar,.controls,.base{display:flex;align-items:center}
 header,.title,.bar,.base{justify-content:space-between}
 header{height:clamp(76px,6.9vw,115px);position:relative}
