@@ -51,7 +51,7 @@ const frame=(area,route,title,description,img,body,structured,attributes='',vide
 <meta property="og:title" content="${page}"><meta property="og:description" content="${desc}">
 <meta property="og:image" content="${home+img}"><meta property="og:image:alt" content="${page}">
 <meta property="og:url" content="${canonical}"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="${root}trabalhos.css"><link rel="stylesheet" href="${root}privacidade.css">
+<link rel="stylesheet" href="${root}trabalhos.css${video?'?v=642bd08a9e':''}"><link rel="stylesheet" href="${root}privacidade.css">
 <script defer src="${root}medicao.js?v=2"></script>
 ${schema(structured)}
 ${crumb}
@@ -95,17 +95,13 @@ for(const [n,i] of ids.entries()){
 }
 const title='Pulso · Portfólio audiovisual de Alex Souza',route='pulso/';
 const description='Em Pulso, Alex Souza reúne cenas de 46 trabalhos em 90 segundos, entre comerciais de TV, filmes institucionais, animações e coberturas de eventos.';
-const filmIntro='Para anunciar o Patos Music Fest, eu tinha 15\u00a0segundos. Para contar a história dos 15\u00a0anos da Izadora, deixei uma carta da família guiar a edição.';
-const filmClosing='Cada história pede um ritmo. Em Pulso, reuni 46 delas.';
 const src='filmes/pulso.mp4',img='filmes/pulso.webp',uploadDate='2026-12-16T12:40:06-03:00';
 const data={'@type':'VideoObject',name:title,url:home+route,mainEntityOfPage:home+route,description,thumbnailUrl:home+img,contentUrl:home+src,uploadDate,duration:'PT1M30S',creator:by,inLanguage:'pt-BR',genre:'Portfólio audiovisual'};
 const body=`<article class="film">
  <video controls playsinline width="1280" height="720" preload="none" aria-label="Pulso" data-title="Pulso" poster="../${img}" src="../${src}"><a href="../${src}">Assistir em MP4</a></video>
- <div><p class="tag">Portfólio audiovisual · 01:30</p><h1>Pulso<span>.</span></h1>
- <p>${esc(filmIntro)}</p>
- <p>${esc(filmClosing)}</p>
+ <div><h1 class="tag">Portfólio audiovisual · 01:30</h1>
  <a class="accent" href="../#contato">Conversar sobre um vídeo ↗</a></div></article>`;
-frame('pulso',route,'Pulso · Portfólio audiovisual',description,img,body,data,'',true);
+frame('pulso',route,'Pulso · Portfólio audiovisual',description,img,body,data,'class="film-page"',true);
 entry(route,`<video:video><video:thumbnail_loc>${home+img}</video:thumbnail_loc><video:title>${esc(title)}</video:title><video:description>${esc(description)}</video:description><video:content_loc>${home+src}</video:content_loc><video:duration>90</video:duration><video:publication_date>${uploadDate}</video:publication_date></video:video>`);
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+map.join('\n')+'\n</urlset>');
 console.log(map.length+' URLs, 1 vídeo, '+ids.length+' projetos');
