@@ -37,6 +37,8 @@
   if(loaded){tag('consent','update',privacy);return}
   loaded=true;
   tag('consent','default',privacy);
+  // Aplicar também à tag principal antes da primeira visualização automática.
+  tag('set',config);
   tag('js',new Date());
   tag('config',id,config);
   const script=document.createElement('script');

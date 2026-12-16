@@ -52,7 +52,7 @@ const frame=(area,route,title,description,img,body,structured,attributes='',vide
 <meta property="og:image" content="${home+img}"><meta property="og:image:alt" content="${page}">
 <meta property="og:url" content="${canonical}"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="${root}trabalhos.css"><link rel="stylesheet" href="${root}privacidade.css">
-<script defer src="${root}medicao.js"></script>
+<script defer src="${root}medicao.js?v=2"></script>
 ${schema(structured)}
 ${crumb}
 </head><body ${attributes}>
