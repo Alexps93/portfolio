@@ -201,9 +201,9 @@
 
  // As fileiras acompanham a página no eixo vertical e os cartões no horizontal.
  const sections=document.querySelectorAll([
-  '.metrics-heading','#trajetoria dl','#projetos>.label','#videos .wrap>.label',
-  '.title h2','.selection-intro','#filters','#projectNav','.filmNav','#moreProjects',
-  '#grid','#reels','.archiveHead','.archive .card','.bio .label','#bio-title','.bio p',
+  '.metrics-heading','#trajetoria dl','#projetos>.label','.film-intro',
+  '.title h2','.selection-intro','#filters','#projectNav','#moreProjects',
+  '#grid','.film-player','.archiveHead','.archive .card','.bio .label','#bio-title','.bio p',
   '.mission .label','#skills-title','#skills-list details','#exp-title','#experiencias .block>p',
   '.career>div','#formacao h3','#formacao dl>div','.contactBox .label','.contactBox h2',
   '.contactBox p','.direct','#contactForm','.base'

@@ -166,8 +166,8 @@ h1{font-size:clamp(66px,20.5vw,132px);margin-top:.19em;line-height:.88}
    animation-name:rise;
    animation-range:entry 0% entry 100%;
   }
-  #grid .card,#reels .reel{view-timeline:--slide inline}
-  #grid .card:not(:focus-within) .art,#reels .reel:not(:focus-within) .still{
+  #grid .card{view-timeline:--slide inline}
+  #grid .card:not(:focus-within) .art{
    animation:pass-slide auto linear both;
    animation-timeline:--slide;
   }
@@ -187,12 +187,12 @@ h1{font-size:clamp(66px,20.5vw,132px);margin-top:.19em;line-height:.88}
  dialog[open]{animation:land .27s var(--ease-out)}
  dialog[open]::backdrop{animation:appear .2s ease-out}
  #slide[src],#full img[src]{animation:appear .2s ease-out}
- .card b,.reel b,#skills-list summary{transition:color .2s}
- .controls button,#filmArrows button,#projectNav button,.cross,#caseLinks button{
+ .card b,#skills-list summary{transition:color .2s}
+ .controls button,#projectNav button,.cross,#caseLinks button{
   transition:opacity .2s,background-color .2s,border-color .2s,color .2s,scale .2s
  }
  button:enabled:is(.cross,.prev,.next,.cta,#moreProjects):active,
- :is(#filmArrows,#projectNav,#filters) button:enabled:active{scale:.94}
+ :is(#projectNav,#filters) button:enabled:active{scale:.94}
  #contactForm :is(input,textarea,select){transition:background-color .22s}
  #contactForm :is(input,textarea,select):focus{background-color:#ffffffa6}
 

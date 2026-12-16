@@ -63,11 +63,11 @@ function previewImage(id,sizes){
 }
 // Os números de projeto mantêm a associação com as galerias originais.
 const cases=[
- {id:0, cover:0, ratio:.8, sub:'Receitas em vídeo, animação e campanhas', site:3, search:'S.A. Alimentos'},
- {id:1, cover:4, start:0, ratio:.8, sub:'Site e conteúdo para redes sociais', site:2, search:'Vida Regularização'},
- {id:6, cover:0, ratio:1, sub:'Filmes de degustação e direção de arte', search:'Onda Clara'},
+ {id:0, cover:0, ratio:.8, sub:'Receitas em vídeo, animação e campanhas', site:3},
+ {id:1, cover:4, start:0, ratio:.8, sub:'Site e conteúdo para redes sociais', site:2},
+ {id:6, cover:0, ratio:1, sub:'Filmes de degustação e direção de arte'},
  {id:10, cover:0, ratio:1, sub:'Campanhas de saúde e identidade visual'},
- {id:4, cover:0, ratio:.8, sub:'Entrevistas, fotografia e campanhas de varejo', search:'Excelência'}
+ {id:4, cover:0, ratio:.8, sub:'Entrevistas, fotografia e campanhas de varejo'}
 ];
 function card(i,feature=null,compact=false){
  const [name,sub,,,,,imgs,,tone]=projects[i];
@@ -164,124 +164,44 @@ function buildLinks(i){
  }
  const links=$('#caseLinks');links.replaceChildren();
  const c=cases.find(x=>x.id===i||x.site===i);
- const media=$('#caseMedia');
- const ids=({0:[0,7,5,2,3,49,43,9],1:[47],4:[33,34,35],6:[26,27,28,29,30],13:[22]})[c?.id??i]||[];
- const group=ids.map(id=>byId.get(id));
- media.hidden=!group.length;
- media.querySelector('div').replaceChildren(...group.map(f=>tile(f,group)));
- if(group.length){
-  const count=group.length;
-  const name=count===1?'1 vídeo':count+' vídeos';
-  media.querySelector('h3').textContent='Vídeos · '+projects[c?.id??i][0];
-  links.append(button('Ver '+name,'▶ '+name+' ↓',()=>focusMedia()));
- }
  if(c?.site!==undefined){
   const other=c.id===i?c.site:c.id;
   const title=({0:'Campanhas de produto',1:'Vida Contabilidade',2:'Regularização de Obras',3:'Cotação e catálogo digital'})[other];
   links.append(button(title,title+' ↗',()=>show(other)));
  }
 }
-const byId=new Map(films.map(f=>[f.id,f]));
-// Datas de criação, de publicação e dos eventos. Posição aproximada para os originais sem data.
-const order=[47,6,5,43,3,9,8,46,2,1,49,0,7,33,35,34,19,26,27,28,29,30,18,21,23,24,16,25,32,10,20,38,36,37,22,31,41,40,39,11,12,15,17,13,14,42];
-const chronological=order.map(id=>byId.get(id));
-const cinema=$('#cinema'),player=$('#theater video');
-const duration=f=>Math.floor(f.seconds/60)+':'+String(f.seconds%60).padStart(2,'0');
-const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-const format=f=>f.vertical?'Vertical':'Horizontal';
-const posterPath=f=>f.path.replace('filmes/','filmes/capas/')+'.webp?v=1512q';
-const reels=$('#reels'),arrows=$('#filmArrows');
-const [prevFilms,nextFilms]=arrows.children;
-let current=0;
-function focusMedia(){
- const m=$('#caseMedia');
- m.focus({preventScroll:true});m.scrollIntoView({block:'start',behavior:'instant'});
-}
-function tile(f,group){
- const src=group===chronological?coverSrc:'src';
- const poster='<span class="still"><img loading="lazy" decoding="async" width="512" height="288" '+src+'="'+posterPath(f)+'" alt=""><span class="play" aria-hidden="true">▶</span><time>'+duration(f)+'</time></span>';
- const title='<span class="eyebrow">'+f.brand+'</span><b>'+f.title+'</b><small>'+f.kind+' · '+f.seg+'</small>';
- const b=button(null,'<span class="visually-hidden">Assistir ao vídeo </span>'+poster+title,()=>watch(f.id,group));
- b.className='reel';b.dataset.id=f.id;
- return b;
-}
-function visibleFilms(){
- const [first,second]=reels.children;
- const stride=second?second.offsetLeft-first.offsetLeft:reels.clientWidth;
- const start=stride?Math.round(reels.scrollLeft/stride):0;
- const count=stride?Math.max(1,Math.floor((reels.clientWidth+stride-first.offsetWidth+1)/stride)):1;
- return {start,count};
-}
-function updateFilmNav(){
- const n=chronological.length,limit=reels.scrollWidth-reels.clientWidth;
- if(arrows.hidden!==(limit<=1||!n))arrows.hidden=limit<=1||!n;
- const atStart=reels.scrollLeft<=1,atEnd=reels.scrollLeft>=limit-1;
- if(prevFilms.disabled!==atStart)prevFilms.disabled=atStart;
- if(nextFilms.disabled!==atEnd)nextFilms.disabled=atEnd;
- let text=n===1?'1 vídeo':n+' vídeos';
- if(!arrows.hidden){
-  const {start,count}=visibleFilms();
-  text=(start+1)+(count>1?'–'+Math.min(n,start+count):'')+' de '+text;
- }
- if($('#total').textContent!==text)$('#total').textContent=text;
-}
-function moveFilms(direction){
- const {start,count}=visibleFilms();
- const target=reels.children[Math.max(0,Math.min(chronological.length-1,start+direction*count))];
- if(target)reels.scrollTo({left:target.offsetLeft-reels.firstElementChild.offsetLeft});
-}
-prevFilms.onclick=()=>moveFilms(-1);
-nextFilms.onclick=()=>moveFilms(1);
-reels.addEventListener('scroll',updateFilmNav,{passive:true});
-new ResizeObserver(updateFilmNav).observe(reels);
-reels.onkeydown=e=>{
- const index=Array.prototype.indexOf.call(reels.children,e.target);
- const dest={Home:0,End:chronological.length-1,ArrowLeft:index-1,ArrowRight:index+1}[e.key];
- if(index<0||dest==null)return;
- e.preventDefault();
- reels.children[dest]?.focus();
-};
-let queue=[];
-function watch(id,items=chronological){
- queue=items;
- const f=byId.get(id);current=queue.findIndex(r=>r.id===id);
- $('#filmBrand').textContent=f.brand;
- $('#filmKind').textContent=f.kind+' · '+f.seg+' · '+format(f)+' · '+duration(f);
- $('#filmTitle').textContent=f.title;
- $('#filmStory').textContent=f.story;
- $('#credit').textContent=f.credit||'';
- $('#credit').hidden=!f.credit;
- $('#playError').hidden=true;$('#openFile').href=f.path+'.mp4';
- const rel=$('#related');rel.replaceChildren();
- const dest=cases.find(c=>c.search&&normalize(f.brand).includes(normalize(c.search)));
- if(dialog.open){
-  rel.append(button('Voltar ao projeto','← Voltar ao projeto',()=>cinema.close()));
- }else if(dest||id===22){
-  const pid=id===22?13:id===47?2:dest.id;
-  const label='Ver projeto de '+projects[pid][0];
-  rel.append(button(label,label+' ↗',()=>{cinema.close();show(pid)}));
- }
- $('#cinema .controls').hidden=queue.length<2;
- $('#position').textContent=(current+1)+' / '+queue.length;
- player.dataset.vertical=f.vertical;player.pause();player.poster=f.path+'.webp?v=1512q';player.src=f.path+'.mp4';
- player.setAttribute('aria-label',f.title);
- if(!cinema.open)cinema.showModal();
- cinema.scrollTop=0;
- player.play().catch(e=>{if(e.name==='NotSupportedError')$('#playError').hidden=false});
-}
-player.onerror=()=>{if(cinema.open&&player.hasAttribute('src'))$('#playError').hidden=false};
-cinema.querySelector('.cross').onclick=()=>cinema.close();
-cinema.onclick=e=>{if(e.target===cinema)cinema.close()};
-cinema.onclose=()=>{player.pause();player.removeAttribute('src');player.load()};
-function step(delta){watch(queue[(current+delta+queue.length)%queue.length].id,queue)}
-cinema.querySelector('.prev').onclick=()=>step(-1);
-cinema.querySelector('.next').onclick=()=>step(1);
-cinema.onkeydown=e=>{
- if(e.target===player)return;
- if(e.key==='ArrowLeft')step(-1);
- if(e.key==='ArrowRight')step(1);
-};
-reels.replaceChildren(...chronological.map(f=>tile(f,chronological)));
-coverLoader?.observe(reels);
-updateFilmNav();
 
+// O player nativo também funciona com o JavaScript desativado.
+const player=$('#pulso'),watch=$('#watch'),playError=$('#playError');
+function showPlayer(){
+ watch.hidden=true;
+ player.controls=true;
+}
+function showPoster(){
+ player.controls=false;
+ watch.hidden=false;
+}
+function playbackError(){
+ showPlayer();
+ playError.hidden=false;
+}
+watch.onclick=()=>{
+ showPlayer();
+ player.focus({preventScroll:true});
+ player.play().catch(e=>{
+  if(e.name==='NotSupportedError')playbackError();
+ });
+};
+player.addEventListener('error',playbackError);
+player.addEventListener('playing',()=>{
+ showPlayer();
+ playError.hidden=true;
+});
+player.addEventListener('ended',()=>{
+ const focused=document.activeElement===player;
+ player.load();
+ showPoster();
+ if(focused)watch.focus({preventScroll:true});
+});
+if(player.error)playbackError();
+else showPoster();

@@ -105,20 +105,6 @@ header nav.shown a{display:block;padding:12px;font-size:14px}
 .direct{margin-top:18px}
 #contactForm button{width:100%;justify-content:space-between}
 }
-#caseMedia{padding:0 24px 24px}
-#caseMedia h3{font-size:19px;margin-block:22px 14px}
-#caseMedia>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px}
-#caseMedia .eyebrow,#caseMedia .reel small{display:none}
-#caseMedia .reel b{font-size:16px;letter-spacing:-.025em}
-#caseMedia .still{margin-bottom:8px}
-#caseMedia .play{width:32px;height:32px;font-size:11px;left:8px;bottom:8px}
-#caseMedia time{font-size:12px;bottom:8px;right:8px}
-#caseMedia:focus{outline:0}
-#caseMedia{scroll-margin-top:80px}
-.reel{content-visibility:auto;contain-intrinsic-size:auto 320px}
-#caseMedia .reel{contain-intrinsic-size:auto 190px}
-@media(max-width:980px){#caseMedia>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){#caseMedia{padding:0 14px 18px}#caseMedia>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}#caseMedia .reel b{font-size:14px}#caseMedia .play{width:25px;height:25px}#caseMedia .reel{contain-intrinsic-size:auto 132px}}
 #habilidades{grid-template-columns:36% minmax(0,1fr);gap:7%}
 #habilidades h2{font-size:clamp(44px,5.35vw,90px)}
 
@@ -143,11 +129,6 @@ header nav.shown a{display:block;padding:12px;font-size:14px}
  #skills-list .skill-icon{width:34px}
  #skills-list details>div{padding:16px;font-size:14px}
 }
-#caseMedia>div:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
-#caseMedia>div:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:1050px){#caseMedia>div:has(>:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){#caseMedia>div:has(>:nth-child(5):last-child),#caseMedia>div:has(>:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
-#caseMedia>div:has(>:only-child){grid-template-columns:minmax(0,360px)}
 
 
 #outcome{margin-top:20px;border-left:3px solid var(--acid);padding:3px 0 3px 16px}
